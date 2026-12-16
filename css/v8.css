@@ -1,0 +1,182 @@
+/* 12play v8 — 디자이너 A "아이의 하루". 마야스테이 톤(크림·먹색·세리프) + 숲색 포인트 하나. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #f4f1ea;
+  --card: #ebe5d8;
+  --ink: #2b2728;
+  --ink-60: rgba(43, 39, 40, .62);
+  --pt: #8a7c62;
+  --leaf: #6f7a52; /* 정글룸 초록을 눌러 쓴 색 — 번호에만 */
+  --serif-en: "Cormorant", serif;
+  --serif: "Noto Serif KR", serif;
+  --sans: "Noto Sans KR", sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); word-break: keep-all; }
+body.lock { overflow: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+li { list-style: none; }
+.in { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.eyebrow { font-family: var(--serif-en); font-size: 14px; letter-spacing: .3em; color: var(--pt); }
+h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 42px); line-height: 1.45; margin-top: 14px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 28px;
+  background: var(--ink); color: var(--bg); border: 1px solid var(--ink); border-radius: 999px;
+  font-size: 14px; letter-spacing: .06em; transition: background .3s, color .3s;
+}
+.btn:hover, .btn.line { background: transparent; color: var(--ink); }
+.btn.line:hover { background: var(--ink); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; }
+
+/* ---------- 헤더: 마야스테이 가운데 알약 ---------- */
+#hd { position: fixed; top: 40px; left: 50%; transform: translateX(-50%); z-index: 100; width: min(1000px, calc(100% - 28px)); }
+.hd-pill {
+  width: 320px; max-width: 100%; height: 54px; margin: 0 auto; padding: 0 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(234, 227, 207, .82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 5px;
+}
+.logo img { height: 24px; width: auto; filter: brightness(0) opacity(.82); }
+.menu-btn { display: flex; align-items: center; gap: 10px; background: none; border: 0; font: inherit; font-size: 12px; letter-spacing: .14em; color: var(--ink); cursor: pointer; }
+.menu-btn span { width: 18px; height: 9px; border-top: 1px solid; border-bottom: 1px solid; transition: transform .3s; }
+.menu-btn[aria-expanded="true"] span { transform: scaleY(.2); }
+.gnb {
+  margin-top: 10px; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden;
+  background: rgba(234, 227, 207, .95); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-radius: 5px;
+  transition: max-height .5s cubic-bezier(.2, .8, .2, 1), opacity .3s, visibility .5s;
+}
+.menu-on .gnb { max-height: 80vh; overflow-y: auto; opacity: 1; visibility: visible; }
+.gnb-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; padding: 34px 40px 24px; }
+.gnb-tit { font-family: var(--serif-en); font-size: 18px; letter-spacing: .06em; padding-bottom: 12px; border-bottom: 1px solid rgba(43, 39, 40, .18); }
+.gnb-tit small { display: block; font-family: var(--sans); font-size: 11px; color: var(--ink-60); letter-spacing: 0; }
+.gnb-list ul { padding-top: 12px; display: grid; gap: 8px; font-size: 13px; color: var(--ink-60); }
+.gnb-list ul a:hover { color: var(--ink); }
+.gnb-bot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 40px 26px; border-top: 1px solid rgba(43, 39, 40, .12); }
+.gnb-bot .tel { font-family: var(--serif-en); font-size: 18px; letter-spacing: .04em; }
+
+/* ---------- 히어로: 놀이 사진 켄번스 ---------- */
+.hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; color: #fff; background: #2b2728; }
+.kb, .kb-layer { position: absolute; inset: 0; }
+.kb-layer { opacity: 0; animation: kb-fade var(--cycle) linear infinite; }
+.kb-layer img { width: 100%; height: 100%; object-fit: cover; animation: kb-zoom var(--cycle) linear infinite; }
+.kb-layer:nth-child(even) img { animation-name: kb-zoom-alt; }
+@keyframes kb-fade { 0% { opacity: 0 } 3% { opacity: 1 } 14% { opacity: 1 } 17% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes kb-zoom { 0% { transform: scale(1.02) } 17%, 100% { transform: scale(1.14) translate(-1.2%, -1%) } }
+@keyframes kb-zoom-alt { 0% { transform: scale(1.14) translate(1.2%, 1%) } 17%, 100% { transform: scale(1.02) } }
+.kb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20, 16, 12, .55), rgba(20, 16, 12, .05) 55%, rgba(20, 16, 12, .2)); }
+.hero-txt { position: absolute; left: 0; right: 0; bottom: 96px; padding: 0 24px; text-align: center; text-shadow: 0 1px 24px rgba(0, 0, 0, .35); }
+.hero-en { font-family: var(--serif-en); font-style: italic; font-size: clamp(18px, 2vw, 24px); letter-spacing: .08em; }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 5.2vw, 68px); line-height: 1.3; margin: 10px 0 18px; }
+.hero-txt p:last-child { font-size: 15px; line-height: 1.9; opacity: .92; }
+.scroll-cue { position: absolute; left: 50%; bottom: 30px; width: 1px; height: 40px; background: rgba(255, 255, 255, .45); overflow: hidden; }
+.scroll-cue::after { content: ""; position: absolute; inset: 0; background: #fff; animation: cue 2.4s ease-in-out infinite; }
+@keyframes cue { 0% { transform: translateY(-100%) } 60%, 100% { transform: translateY(100%) } }
+
+/* ---------- 놀거리 12가지 ---------- */
+.plays { padding: 160px 0 140px; }
+.plays-in { display: grid; grid-template-columns: 1fr 1.25fr; gap: 72px; align-items: end; }
+.plays-head > p:last-child { margin-top: 26px; font-size: 15px; line-height: 2; color: var(--ink-60); max-width: 420px; }
+.plays-list { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(43, 39, 40, .2); }
+.plays-list a {
+  display: flex; align-items: baseline; gap: 14px; padding: 22px 6px; border-bottom: 1px solid rgba(43, 39, 40, .2);
+  font-family: var(--serif); font-size: 17px; transition: color .3s, padding .3s;
+}
+.plays-list span { font-family: var(--serif-en); font-size: 15px; color: var(--leaf); }
+.plays-list a:hover { color: var(--leaf); padding-left: 12px; }
+
+/* ---------- 아이의 하루 ---------- */
+.day { position: relative; padding: 40px 0 120px; overflow: hidden; }
+.day-line { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+.day-line path { fill: none; stroke: var(--ink); stroke-opacity: .3; stroke-width: .8; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: var(--draw, 0); }
+.day-head { position: relative; text-align: center; padding-bottom: 90px; }
+.scene { position: relative; max-width: 1440px; margin: 0 auto 150px; padding: 0 24px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 80px; align-items: center; }
+.scene.flip { grid-template-columns: 1fr 1.35fr; }
+.scene.flip .scene-pic { order: 2; }
+.scene-pic { aspect-ratio: 4 / 3; overflow: hidden; }
+.scene-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s cubic-bezier(.2, .8, .2, 1); }
+.scene:hover .scene-pic img { transform: scale(1.03); }
+.scene-txt { max-width: 440px; }
+.scene-time { font-family: var(--serif-en); font-size: 15px; letter-spacing: .22em; color: var(--pt); }
+.scene-time span { color: var(--leaf); letter-spacing: 0; margin-right: 4px; }
+.scene-time small { font-family: var(--sans); font-size: 12px; letter-spacing: 0; margin-left: 6px; color: var(--ink-60); }
+.scene h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.45; margin-top: 18px; }
+.scene-place { margin-top: 8px; font-size: 13px; color: var(--ink-60); }
+.scene-copy { margin-top: 24px; font-size: 15px; line-height: 2; color: var(--ink-60); }
+.scene-sub { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.scene-sub img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.more { display: inline-block; margin-top: 28px; font-size: 13px; letter-spacing: .04em; padding-bottom: 4px; border-bottom: 1px solid var(--ink); }
+.more::after { content: " →"; }
+
+/* ---------- 작은 순간 사진 띠 (CSS 스크롤 스냅) ---------- */
+.moments { padding: 40px 0 150px; }
+.moments-head { padding-bottom: 46px; }
+.moments-strip { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 max(24px, calc((100% - 1192px) / 2)) 18px; scrollbar-width: thin; }
+.moments-strip figure { flex: 0 0 min(340px, 72vw); scroll-snap-align: start; }
+.moments-strip img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.moments-strip figcaption { margin-top: 12px; font-size: 13px; color: var(--ink-60); }
+
+/* ---------- 부모님께: facts4 ---------- */
+.facts { background: var(--card); padding: 130px 0; }
+.facts-head { text-align: center; padding-bottom: 60px; }
+.facts-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.facts-list > div { background: var(--bg); padding: 44px 26px; text-align: center; min-height: 260px; }
+.facts-list dt { font-family: var(--serif-en); font-size: 20px; letter-spacing: .06em; }
+.facts-list dd { margin-top: 18px; font-size: 13px; line-height: 2; color: var(--ink-60); }
+.facts-list strong { display: block; font-weight: 500; font-size: 15px; color: var(--ink); margin-bottom: 8px; }
+
+/* ---------- 예약 ---------- */
+.reser { padding: 170px 0; text-align: center; }
+.reser h2 { margin-bottom: 40px; }
+.reser .btn + .btn { margin-left: 10px; }
+
+/* ---------- 푸터 ---------- */
+.ft { border-top: 1px solid rgba(43, 39, 40, .12); padding: 80px 0 70px; }
+.ft-in { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+.ft-logo { width: 120px; filter: brightness(0) opacity(.75); }
+.ft-info p, .ft-contact p { font-size: 12px; line-height: 2; color: var(--ink-60); }
+.ft-info .copy { margin-top: 12px; }
+.ft-contact .tel { font-family: var(--serif-en); font-size: 22px; letter-spacing: .04em; }
+
+/* ---------- 스크롤 등장 (JS 가 html.js 를 붙일 때만 숨김) ---------- */
+.js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 1s ease, transform 1s cubic-bezier(.2, .8, .2, 1); }
+.js [data-reveal].in { opacity: 1; transform: none; }
+
+@media (max-width: 1024px) {
+  .gnb-list { grid-template-columns: repeat(3, 1fr); padding: 26px 22px 18px; }
+  .gnb-bot { padding: 16px 22px 22px; }
+  .plays-in { grid-template-columns: 1fr; gap: 48px; }
+  .day-line { display: none; }
+  .scene, .scene.flip { grid-template-columns: 1fr; gap: 36px; margin-bottom: 110px; }
+  .scene.flip .scene-pic { order: 0; }
+  .scene-txt { max-width: 620px; }
+  .facts-list { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  #hd { top: 16px; }
+  .gnb-list { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+  .gnb-bot { flex-wrap: wrap; }
+  .hero-txt { bottom: 84px; }
+  .hero-txt p:last-child { font-size: 14px; }
+  .plays { padding: 100px 0 90px; }
+  .plays-list { grid-template-columns: 1fr 1fr; }
+  .plays-list a { font-size: 15px; padding: 18px 4px; gap: 10px; }
+  .day-head { padding-bottom: 56px; }
+  .scene { padding: 0; gap: 28px; }
+  .scene-txt { padding: 0 24px; }
+  .scene-copy { font-size: 14px; }
+  .facts { padding: 90px 0; }
+  .facts-list { grid-template-columns: 1fr; }
+  .facts-list > div { min-height: 0; padding: 34px 22px; }
+  .reser { padding: 120px 0; }
+  .reser .btn { display: flex; max-width: 260px; margin: 0 auto; }
+  .reser .btn + .btn { margin: 10px auto 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .kb-layer, .kb-layer img, .scroll-cue::after { animation: none; }
+  .kb-layer:first-child { opacity: 1; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .day-line path { stroke-dashoffset: 0; }
+  .scene-pic img, .plays-list a { transition: none; }
+}
