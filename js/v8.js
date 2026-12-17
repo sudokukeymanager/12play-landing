@@ -13,13 +13,13 @@ $(".gnb").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(
 
 // 스크롤 등장
 const io = new IntersectionObserver((es) => es.forEach((e) => {
-  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  if (e.isIntersecting) { e.target.classList.add("shown"); io.unobserve(e.target); }
 }), { threshold: 0.12 });
 document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
 
 // 아이의 하루 — 스크롤한 만큼 선이 이어진다 (마야스테이 배경 라인)
 const day = $(".day"), path = $(".day-line path");
-if (!reduce) {
+if (!reduce && day) {
   const draw = () => {
     const r = day.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
@@ -27,4 +27,48 @@ if (!reduce) {
   };
   draw();
   addEventListener("scroll", draw, { passive: true });
+}
+
+// 상세 페이지 전체 화면 슬라이드 — 5초마다 넘김, 화살표로도 넘김
+const slides = document.querySelectorAll(".rm-slide");
+if (slides.length) {
+  let now = 0, timer;
+  const go = (n) => {
+    slides[now].classList.remove("on");
+    now = (n + slides.length) % slides.length;
+    slides[now].classList.add("on");
+    if (slides[now].loading === "lazy") slides[now].loading = "eager";
+    $(".rm-now").textContent = String(now + 1).padStart(2, "0");
+  };
+  const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(now + 1), 5000); };
+  $(".rm-prev").addEventListener("click", () => { go(now - 1); auto(); });
+  $(".rm-next").addEventListener("click", () => { go(now + 1); auto(); });
+  auto();
+}
+
+// 다른 페이지에서 #앵커로 들어오면(메뉴의 1층 화장실 등) 그 자리로 이동
+if (location.hash) addEventListener("load", () => document.querySelector(location.hash)?.scrollIntoView());
+
+// 작은 사진: 화면에 들어오면 아래에서 올라온다
+const riseIo = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add("up"); riseIo.unobserve(e.target); }
+}), { rootMargin: "0px 0px -20% 0px" }); // 화면 아래 20% 지점까지 올라와야 시작 — 스크롤 움직임과 섞이지 않게
+document.querySelectorAll(".rise").forEach((el) => riseIo.observe(el));
+
+// 큰 사진: 시차 이동 — 틀이 화면을 지나는 동안 사진이 틀 높이의 -20% → +20%
+const pxs = [...document.querySelectorAll(".px")];
+if (pxs.length && !reduce) {
+  let ticking = false;
+  const move = () => {
+    ticking = false;
+    for (const box of pxs) {
+      const r = box.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) continue;
+      const p = (innerHeight - r.top) / (innerHeight + r.height);
+      box.firstElementChild.style.transform = `translateY(${(p - 0.5) * 0.4 * r.height}px)`;
+    }
+  };
+  move();
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
+  addEventListener("resize", move);
 }

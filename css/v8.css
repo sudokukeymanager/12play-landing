@@ -114,6 +114,8 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 
 .more::after { content: " →"; }
 
 /* ---------- 작은 순간 사진 띠 (CSS 스크롤 스냅) ---------- */
+/* 엄마의 하루 — 아이의 하루와 같은 장면, 위쪽 여백만 줄임 */
+.mom { padding-top: 0; }
 .moments { padding: 40px 0 150px; }
 .moments-head { padding-bottom: 46px; }
 .moments-strip { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 max(24px, calc((100% - 1192px) / 2)) 18px; scrollbar-width: thin; }
@@ -145,7 +147,7 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 
 
 /* ---------- 스크롤 등장 (JS 가 html.js 를 붙일 때만 숨김) ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 1s ease, transform 1s cubic-bezier(.2, .8, .2, 1); }
-.js [data-reveal].in { opacity: 1; transform: none; }
+.js [data-reveal].shown { opacity: 1; transform: none; }
 
 @media (max-width: 1024px) {
   .gnb-list { grid-template-columns: repeat(3, 1fr); padding: 26px 22px 18px; }
@@ -186,4 +188,172 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .day-line path { stroke-dashoffset: 0; }
   .scene-pic img, .plays-list a { transition: none; }
+}
+
+/* ---------- 상세 페이지 (거실 & 주방) — 노반풀빌라 객실 페이지 형식 ---------- */
+/* 1. 전체 화면 슬라이드 */
+.rm-hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #2b2728; color: #fff; }
+.rm-slides, .rm-slide { position: absolute; inset: 0; }
+.rm-slide { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
+.rm-slide.on { opacity: 1; }
+.rm-hero::after { content: ""; position: absolute; inset: 0; background: rgba(20, 16, 12, .22); pointer-events: none; }
+.rm-hero-txt { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; text-shadow: 0 1px 24px rgba(0, 0, 0, .3); pointer-events: none; }
+.rm-hero-txt p { font-family: var(--serif-en); font-size: 13px; letter-spacing: .3em; }
+.rm-hero-txt h1 { font-family: var(--serif-en); font-weight: 400; font-size: clamp(30px, 6vw, 84px); letter-spacing: .08em; line-height: 1.15; margin-top: 22px; }
+.rm-scroll { position: absolute; z-index: 1; left: 0; right: 0; bottom: 74px; text-align: center; font-family: var(--serif-en); font-size: 12px; letter-spacing: .2em; }
+.rm-ctrl { position: absolute; z-index: 1; left: 0; right: 0; bottom: 30px; display: flex; justify-content: center; align-items: center; gap: 18px; font-family: var(--serif-en); font-size: 14px; letter-spacing: .1em; }
+.rm-ctrl button { background: none; border: 0; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; padding: 0 6px; }
+
+/* 2. 소개: 가운데 둥근 사진, 왼쪽 큰 영문 제목, 오른쪽 글 */
+.rm-intro { padding: 120px 0 130px; }
+.rm-intro-head { text-align: center; }
+.rm-script { font-family: var(--serif-en); font-style: italic; font-size: 30px; color: var(--pt); line-height: 1; }
+.rm-intro-head p:last-child { margin-top: 10px; font-size: 14px; color: var(--ink-60); }
+.rm-intro-grid { display: grid; grid-template-columns: 1fr; gap: 34px; margin-top: 50px; } /* 제목 한 줄, 설명은 그 아래 */
+.rm-title p:first-child { font-family: var(--serif-en); font-size: 12px; letter-spacing: .2em; color: var(--ink-60); }
+.rm-title h1 { white-space: nowrap; font-family: var(--serif-en); font-weight: 400; font-size: min(56px, calc((100vw - 48px) / 13.5)); /* 좁은 화면에서도 한 줄 */ line-height: 1.05; letter-spacing: .06em; margin-top: 10px; }
+.rm-ko { display: flex; align-items: center; gap: 16px; margin-top: 22px; font-size: 13px; color: var(--ink-60); }
+.rm-ko::after { content: ""; flex: 0 0 120px; height: 1px; background: rgba(43, 39, 40, .3); }
+.rm-circle { width: clamp(200px, 22vw, 300px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; align-self: center; }
+.rm-circle img { width: 100%; height: 100%; object-fit: cover; }
+.rm-copy p { font-size: 14px; line-height: 2.1; color: var(--ink-60); }
+.rm-copy p + p { margin-top: 14px; }
+.rm-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 110px; }
+.rm-row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.rm-info { margin-top: 80px; padding-top: 56px; border-top: 1px solid rgba(43, 39, 40, .15); }
+.rm-info h3 { font-size: 15px; font-weight: 500; }
+.rm-info h3 + ul { margin-top: 12px; }
+.rm-info ul + h3 { margin-top: 36px; }
+.rm-info ul { list-style: none; display: grid; gap: 6px; font-size: 13px; line-height: 1.9; color: var(--ink-60); }
+.rm-info li::before { content: "· "; }
+
+/* 3. 넓은 사진 + 프롤로그 */
+.rm-wide-pic { height: 78vh; min-height: 420px; overflow: hidden; }
+.rm-wide-pic img { width: 100%; height: 100%; object-fit: cover; }
+.rm-prologue { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-top: 64px; padding-bottom: 64px; border-bottom: 1px solid rgba(43, 39, 40, .15); }
+.rm-prologue > p { font-family: var(--serif-en); font-size: 13px; letter-spacing: .16em; line-height: 2; color: var(--ink-60); }
+.rm-prologue div p { font-size: 15px; line-height: 2; }
+.rm-prologue div p + p { color: var(--ink-60); font-size: 14px; }
+
+/* 4. 카드 2장 + 예약 */
+.rm-cards { position: relative; padding: 90px 0 140px; overflow: hidden; }
+.rm-big { text-align: center; font-family: var(--serif-en); font-style: italic; font-size: clamp(64px, 11vw, 160px); line-height: 1; color: var(--pt); opacity: .55; }
+.rm-cards-in { display: flex; justify-content: center; gap: 4vw; margin-top: -30px; }
+.rm-card { position: relative; width: min(440px, 42vw); background: #fbf9f4; padding: 40px 54px 34px; text-align: center; box-shadow: 0 20px 50px rgba(43, 39, 40, .08); }
+.rm-card.low { margin-top: 90px; }
+.rm-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.rm-card strong { display: block; margin-top: 22px; font-family: var(--serif-en); font-weight: 400; font-size: 24px; }
+.rm-card small { display: block; margin-top: 6px; font-size: 12px; color: var(--ink-60); }
+.rm-side { position: absolute; top: 50%; left: 18px; transform: translateY(-50%) rotate(-90deg); transform-origin: left center; font-family: var(--serif-en); font-size: 11px; letter-spacing: .2em; color: var(--ink-60); white-space: nowrap; }
+.rm-side.right { left: auto; right: 18px; transform: translateY(-50%) rotate(90deg); transform-origin: right center; }
+.rm-book { text-align: center; margin-top: 90px; }
+
+@media (max-width: 1024px) {
+  .rm-intro-grid { grid-template-columns: 1fr; gap: 40px; justify-items: start; }
+  .rm-circle { justify-self: center; grid-row: 1; }
+  .rm-row { grid-template-columns: 1fr 1fr; }
+  .rm-prologue { grid-template-columns: 1fr; gap: 18px; }
+}
+@media (max-width: 640px) {
+  .rm-intro { padding: 90px 0; }
+  .rm-row { margin-top: 70px; gap: 8px; }
+  .rm-cards-in { flex-direction: column; align-items: center; gap: 28px; }
+  .rm-card { width: 100%; padding: 28px 36px 26px; }
+  .rm-card.low { margin-top: 0; }
+  .rm-wide-pic { height: 52vh; }
+}
+@media (prefers-reduced-motion: reduce) { .rm-slide { transition: none; } }
+
+/* 1층 화장실 구역 — 큰 사진 왼쪽, 글과 작은 사진 오른쪽 */
+.rm-bath { padding: 0 0 140px; scroll-margin-top: 90px; }
+.rm-bath-in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: center; }
+.rm-bath-big { aspect-ratio: 4 / 5; }
+.rm-bath-txt h2 { font-family: var(--serif-en); font-weight: 400; font-size: clamp(34px, 3.6vw, 52px); letter-spacing: .06em; line-height: 1.05; margin-top: 14px; }
+.rm-bath-txt .rm-ko { margin-bottom: 28px; }
+.rm-bath-copy { font-size: 14px; line-height: 2.1; color: var(--ink-60); }
+.rm-bath-small { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 34px; }
+.rm-bath-small img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.rm-bath-txt h3 { margin-top: 34px; font-size: 15px; font-weight: 500; }
+.rm-bath-amenity { margin-top: 10px; font-size: 13px; line-height: 1.9; color: var(--ink-60); }
+@media (max-width: 1024px) { .rm-bath-in { grid-template-columns: 1fr; gap: 40px; } }
+@media (max-width: 640px) { .rm-bath { padding-bottom: 90px; } }
+/* 거실·주방·화장실 구역을 번갈아 배치 */
+.rm-bath.flip .rm-bath-in { grid-template-columns: 1fr 1.1fr; }
+.rm-bath.flip .rm-bath-big { order: 2; }
+.rm-intro { padding-bottom: 120px; }
+@media (max-width: 1024px) { .rm-bath.flip .rm-bath-in { grid-template-columns: 1fr; } .rm-bath.flip .rm-bath-big { order: 0; } }
+
+/* 평면도 — 소개 글 아래 작고 흐리게. 현재 공간만 색을 남기고 '현재 위치' 표시 */
+.plan { margin-top: 36px; max-width: 380px; }
+.plan svg { display: block; width: 100%; height: auto; }
+.plan [filter] { filter: none; }
+.plan .fp-room { fill: #f0ece5; }
+.plan .fp-room.fp-here { fill: #ead3b0; }
+.plan .fp-wall { stroke: #cdc4b7; stroke-width: 5; }
+.plan .fp-winl { stroke: #cdc4b7; }
+.plan .fp-win { stroke: var(--bg); }
+.plan .fp-door, .plan .fp-step { stroke: #ddd5c9; }
+.plan .fp-name, .plan .fp-fl { fill: #b4aa9b; }
+.plan .fp-note { fill: #c9bfb1; }
+.plan [marker-end] { stroke: #ddd5c9; }
+.plan figcaption { margin-top: 10px; font-size: 12px; color: var(--ink-60); }
+.fp-pin circle { fill: #8a7c62; }
+.fp-pin .fp-pulse { opacity: .25; transform-box: fill-box; transform-origin: center; animation: fp-pulse 2s ease-out infinite; }
+.fp-pin rect { fill: #2b2728; }
+.fp-pin text { font: 500 13px "Noto Sans KR", sans-serif; fill: #fff; text-anchor: middle; }
+@keyframes fp-pulse { 0% { transform: scale(.6); opacity: .45 } 100% { transform: scale(1.8); opacity: 0 } }
+@media (max-width: 1024px) { .plan { max-width: 420px; } }
+@media (prefers-reduced-motion: reduce) { .fp-pin .fp-pulse { animation: none; } }
+
+/* 소개: 큰 제목과 설명을 가운데 정렬, 국문 이름 양옆에 가는 선 */
+.rm-intro-grid { justify-items: center; text-align: center; }
+.rm-title .rm-ko { justify-content: center; }
+.rm-title .rm-ko::before { content: ""; flex: 0 0 120px; height: 1px; background: rgba(43, 39, 40, .3); }
+@media (max-width: 640px) { .rm-title .rm-ko::before, .rm-title .rm-ko::after { flex-basis: 48px; } }
+
+/* 큰 사진: 시차 이동 — 사진을 틀보다 크게 깔고 스크롤에 따라 ±20% 천천히 (js/v8.js) */
+.px { position: relative; overflow: hidden; }
+.px img { position: absolute; left: 0; top: -20%; width: 100%; height: 140%; object-fit: cover; will-change: transform; }
+/* 작은 사진: 120px 아래에서 올라오기. 처음에 빠르게 움직이고 천천히 멈춰서 올라오는 게 보이게, 두 번째는 0.25초 늦게 */
+.js .rise { opacity: 0; transform: translateY(120px); transition: opacity 1.2s ease, transform 1.6s cubic-bezier(.16, 1, .3, 1); }
+.js .rise.up { opacity: 1; transform: none; }
+.rise + .rise { transition-delay: .25s; }
+@media (prefers-reduced-motion: reduce) { .js .rise { opacity: 1; transform: none; transition: none; } }
+/* 사진 없는 구역(예: 야외 화장실)은 글만 가운데 좁게 */
+.rm-bath.no-pic .rm-bath-in { grid-template-columns: minmax(0, 560px); justify-content: center; }
+
+/* ---------- 안내 페이지 (요금과 이용 규정·공지사항·오시는길·공간 모아보기) ---------- */
+.inf { padding: 20px 0 120px; }
+.inf-row { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 40px 0; border-top: 1px solid rgba(43, 39, 40, .15); }
+.inf-row:last-child { border-bottom: 1px solid rgba(43, 39, 40, .15); }
+.inf-row h2 { font-family: var(--serif); font-weight: 500; font-size: 18px; margin: 0; }
+.inf-row ul { list-style: none; display: grid; gap: 10px; }
+.inf-row li, .inf-row p { font-size: 14px; line-height: 1.9; color: var(--ink-60); }
+.inf-row li { padding-left: 14px; position: relative; }
+.inf-row li::before { content: ""; position: absolute; left: 0; top: .85em; width: 5px; height: 1px; background: var(--pt); }
+.inf-row p + table, .inf-row table + p { margin-top: 18px; }
+.inf-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.inf-table th, .inf-table td { padding: 12px 14px; border-bottom: 1px solid rgba(43, 39, 40, .1); text-align: left; color: var(--ink-60); }
+.inf-table th { width: 150px; font-weight: 500; color: var(--ink); }
+.inf-table.refund { max-width: 520px; }
+.inf-table.refund thead th { background: var(--card); width: auto; }
+.inf-table.refund td:last-child { text-align: right; }
+.inf-empty { text-align: center; padding-top: 40px; padding-bottom: 40px; }
+.inf-empty p { font-size: 15px; color: var(--ink-60); margin-bottom: 28px; }
+.inf-empty .btn + .btn, .inf-links .btn + .btn { margin-left: 8px; }
+.inf-map { background: var(--card); min-height: 300px; overflow: hidden; }
+.inf-map .root_daum_roughmap { width: 100% !important; }
+.inf-links { margin: 28px 0 60px; text-align: center; }
+.inf-spaces { padding-bottom: 60px; }
+.inf-spaces .rm-script { margin-bottom: 24px; }
+.inf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 20px; }
+.inf-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.inf-card strong { display: block; margin-top: 14px; font-family: var(--serif); font-weight: 500; font-size: 17px; }
+.inf-card small { display: block; margin-top: 4px; font-family: var(--serif-en); font-size: 12px; letter-spacing: .14em; color: var(--pt); }
+@media (max-width: 1024px) { .inf-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .inf-row { grid-template-columns: 1fr; gap: 14px; padding: 30px 0; }
+  .inf-table th { width: 110px; }
+  .inf-grid { gap: 26px 10px; }
+  .inf-links .btn, .inf-empty .btn { margin: 4px; }
 }
