@@ -46,11 +46,17 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 
   transition: max-height .5s cubic-bezier(.2, .8, .2, 1), opacity .3s, visibility .5s;
 }
 .menu-on .gnb { max-height: 80vh; overflow-y: auto; opacity: 1; visibility: visible; }
-.gnb-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; padding: 34px 40px 24px; }
+.gnb-list { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 24px; padding: 34px 40px 24px; }
 .gnb-tit { font-family: var(--serif-en); font-size: 18px; letter-spacing: .06em; padding-bottom: 12px; border-bottom: 1px solid rgba(43, 39, 40, .18); }
 .gnb-tit small { display: block; font-family: var(--sans); font-size: 11px; color: var(--ink-60); letter-spacing: 0; }
 .gnb-list ul { padding-top: 12px; display: grid; gap: 8px; font-size: 13px; color: var(--ink-60); }
 .gnb-list ul a:hover { color: var(--ink); }
+/* 공간: 1층 · 2층 · 야외 를 한 칸 안에서 나란히 */
+.gnb-list > li:first-child { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 20px; align-content: start; }
+.gnb-list > li:first-child .gnb-tit { grid-column: 1 / -1; }
+.gnb-lab { padding-top: 12px; font-size: 11px; letter-spacing: .12em; color: var(--pt); }
+.gnb-lab + ul { padding-top: 6px; }
+.hd-book { margin-left: auto; margin-right: 14px; padding: 6px 14px; border-radius: 99px; background: var(--ink); color: #f4f1ea; font-size: 12px; letter-spacing: .08em; }
 .gnb-bot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 40px 26px; border-top: 1px solid rgba(43, 39, 40, .12); }
 .gnb-bot .tel { font-family: var(--serif-en); font-size: 18px; letter-spacing: .04em; }
 
@@ -143,6 +149,7 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 
 
 @media (max-width: 1024px) {
   .gnb-list { grid-template-columns: repeat(3, 1fr); padding: 26px 22px 18px; }
+  .gnb-list > li:first-child { grid-column: 1 / -1; }
   .gnb-bot { padding: 16px 22px 22px; }
   .plays-in { grid-template-columns: 1fr; gap: 48px; }
   .day-line { display: none; }
