@@ -5,7 +5,16 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // 메뉴
 const hd = $("#hd"), btn = $(".menu-btn");
-const setMenu = (on) => { hd.classList.toggle("menu-on", on); btn.setAttribute("aria-expanded", on); };
+const setMenu = (on) => {
+  hd.classList.toggle("menu-on", on);
+  document.body.classList.toggle("lock", on);
+  btn.setAttribute("aria-expanded", on);
+  btn.textContent = on ? "CLOSE" : "MENU";
+};
+// 첫 화면 사진을 지나면 흰 로고를 숨긴다 (밝은 바탕에서 안 보이므로)
+const onScroll = () => hd.classList.toggle("down", scrollY > 80);
+onScroll();
+addEventListener("scroll", onScroll, { passive: true });
 btn.addEventListener("click", () => setMenu(!hd.classList.contains("menu-on")));
 document.addEventListener("click", (e) => { if (!hd.contains(e.target)) setMenu(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });

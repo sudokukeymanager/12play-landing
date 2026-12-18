@@ -9,77 +9,38 @@
 <link rel="icon" href="img/common/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="css/v8.css?v=mxrccxqr">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Jost:wght@400&family=Noto+Serif+KR:wght@400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/v8.css?v=mxsa8hrc">
 </head>
 <body>
 <header id="hd">
-  <div class="hd-pill">
-    <a class="logo" href="index.html"><img src="img/common/logo.png" alt="원투플레이"></a>
-    <a class="hd-book" href="https://map.naver.com/p/entry/place/1362535268" target="_blank" rel="noopener">예약</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnb">메뉴<span aria-hidden="true"></span></button>
+  <a class="logo" href="index.html" aria-label="원투플레이 처음으로"><svg viewBox="14 28 132 76" aria-hidden="true"><path d="M22 96 H40 V70 L58 52 L76 70 V58 L98 36 L120 58 V96 H138"/><path d="M110 48 V38 H116 V54"/><circle cx="98" cy="50" r="4.5"/><path d="M92 96 V84 A6 6 0 0 1 104 84 V96"/></svg><span class="logo-ko">원투플레이</span><span class="logo-en">12PLAY</span></a>
+  <div class="hd-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnb">MENU</button>
   </div>
   <nav class="gnb" id="gnb">
-    <ul class="gnb-list">
-      <li><a class="gnb-tit" href="sub1_view.html">SPACE <small>공간</small></a>
-        <div class="gnb-grp"><p class="gnb-lab">1층</p>
-          <ul>
-            <li><a href="sub2_room1.html">거실 &amp; 주방 &amp; 화장실</a></li>
-            <li><a href="sub2_room2.html">정글룸</a></li>
-            <li><a href="sub3_special3.html">카페테리어</a></li>
-            <li><a href="sub2_room3.html">1층 침실</a></li>
-            <li><a href="sub3_special3.html#wc">야외 화장실</a></li>
-          </ul>
-        </div>
-        <div class="gnb-grp"><p class="gnb-lab">2층</p>
-          <ul>
-            <li><a href="sub2_room4.html">2층 침실 &amp; 플레이룸</a></li>
-          </ul>
-        </div>
-        <div class="gnb-grp"><p class="gnb-lab">야외</p>
-          <ul>
-            <li><a href="sub3_special1.html">정원 &amp; 모래놀이터</a></li>
-            <li><a href="sub3_special7.html#pool">수영장 · 7~8월</a></li>
-            <li><a href="sub3_special7.html#spa">야외 스파 · 6~9월</a></li>
-            <li><a href="sub3_special4.html">야외 바비큐</a></li>
-            <li><a href="sub3_special5.html">파이어핏</a></li>
-            <li><a href="landscape.html">집과 숲</a></li>
-          </ul>
-        </div>
-      </li>
-      <li><a class="gnb-tit" href="sub6_reser.html">GUIDE <small>이용안내</small></a>
-        <div class="gnb-grp">
-          <ul>
-            <li><a href="sub6_reser.html">요금과 이용 규정</a></li>
-            <li><a href="sub3_special6.html">어메니티 &amp; 침구</a></li>
-            <li><a href="sub3_special8.html">조식</a></li>
-            <li><a href="sub6_notice.html">공지사항</a></li>
-          </ul>
-        </div>
-      </li>
-      <li><a class="gnb-tit" href="sub4_tour.html">TOUR <small>주변여행지</small></a>
-        <div class="gnb-grp">
-          <ul>
-            <li><a href="sub4_tour.html#spot1">아침고요수목원</a></li>
-            <li><a href="sub4_tour.html#spot2">초콜릿연구소 뮤지엄</a></li>
-            <li><a href="sub4_tour.html#spot3">남이섬</a></li>
-            <li><a href="sub4_tour.html#spot4">쁘띠프랑스</a></li>
-            <li><a href="sub4_tour.html#spot5">피노키오와 다빈치</a></li>
-            <li><a href="sub4_tour.html#spot6">애니메이션 박물관</a></li>
-          </ul>
-        </div>
-      </li>
-      <li><a class="gnb-tit" href="sub5_map.html">LOCATION <small>오시는길</small></a>
-        <div class="gnb-grp">
-          <ul>
-            <li><a href="sub5_map.html">오시는 길</a></li>
-          </ul>
-        </div>
-      </li>
-    </ul>
-    <div class="gnb-bot">
-      <a class="btn" href="https://map.naver.com/p/entry/place/1362535268" target="_blank" rel="noopener">실시간 예약</a>
-      <a class="tel" href="tel:010-8431-2279">010-8431-2279</a>
+    <div class="gnb-body">
+      <ol class="gnb-list">
+        <li><a class="gnb-tit" href="sub1_view.html">공간<small>SPACE</small></a>
+          <div class="gnb-grp"><span class="gnb-lab">1층</span><a href="sub2_room1.html">거실 &amp; 주방 &amp; 화장실</a><a href="sub2_room2.html">정글룸</a><a href="sub3_special3.html">카페테리어</a><a href="sub2_room3.html">1층 침실</a><a href="sub3_special3.html#wc">야외 화장실</a></div>
+          <div class="gnb-grp"><span class="gnb-lab">2층</span><a href="sub2_room4.html">2층 침실 &amp; 플레이룸</a></div>
+          <div class="gnb-grp"><span class="gnb-lab">야외</span><a href="sub3_special1.html">정원 &amp; 모래놀이터</a><a href="sub3_special7.html#pool">수영장(7, 8월)</a><a href="sub3_special7.html#spa">야외 스파(6, 7, 8, 9월)</a><a href="sub3_special4.html">야외 바비큐</a><a href="sub3_special5.html">파이어핏</a><a href="landscape.html">집과 숲</a></div>
+        </li>
+        <li><a class="gnb-tit" href="sub6_reser.html">이용안내<small>GUIDE</small></a>
+          <div class="gnb-grp"><a href="sub6_reser.html">요금과 이용 규정</a><a href="sub3_special6.html">어메니티 &amp; 침구</a><a href="sub3_special8.html">조식</a><a href="sub6_notice.html">공지사항</a></div>
+        </li>
+        <li><a class="gnb-tit" href="sub4_tour.html">주변여행지<small>TOUR</small></a>
+          <div class="gnb-grp"><span class="gnb-lab">코스</span><a href="sub4_course.html#course1">1박 2일 코스</a><a href="sub4_course.html#course2">2박 3일 코스</a></div>
+          <div class="gnb-grp"><span class="gnb-lab">여행지</span><a href="sub4_tour.html#spot1">아침고요수목원</a><a href="sub4_tour.html#spot2">초콜릿연구소 뮤지엄</a><a href="sub4_tour.html#spot3">남이섬</a><a href="sub4_tour.html#spot4">쁘띠프랑스</a><a href="sub4_tour.html#spot5">피노키오와 다빈치</a><a href="sub4_tour.html#spot6">애니메이션 박물관</a></div>
+        </li>
+        <li><a class="gnb-tit" href="sub5_map.html">오시는길<small>LOCATION</small></a>
+          <div class="gnb-grp"><a href="sub5_map.html">오시는 길</a></div>
+        </li>
+      </ol>
+      <div class="gnb-bot">
+        <a class="btn" href="https://map.naver.com/p/entry/place/1362535268" target="_blank" rel="noopener">실시간 예약</a>
+        <a class="tel" href="tel:010-8431-2279">010-8431-2279</a>
+      </div>
     </div>
   </nav>
 </header>
@@ -163,30 +124,25 @@
     </div>
   </section>
 
-  <section class="rm-cards">
-    <p class="rm-big" aria-hidden="true">12play</p>
-    <div class="in rm-cards-in">
-      <a class="rm-card" href="sub2_room3.html" data-reveal>
-        <span class="rm-side">Next Space</span>
+  <section class="nx">
+    <p class="in eyebrow nx-head" data-reveal>NEXT SPACE</p>
+    <div class="nx-grid">
+      <a class="nx-card" href="sub2_room3.html" data-reveal>
         <img src="img/gallery/room3/1.jpg" alt="창가 침대에 앉은 두 아이" loading="lazy" decoding="async">
-        <strong>Next Space</strong>
-        <small>1층 침실</small>
-        <span class="rm-side right">Next Space</span>
+        <span class="nx-txt"><em>01</em><small>BEDROOM 1F</small><strong>1층 침실</strong></span>
+        <span class="nx-go" aria-hidden="true">→</span>
       </a>
-      <a class="rm-card low" href="https://map.naver.com/p/entry/place/1362535268" target="_blank" rel="noopener" data-reveal>
-        <span class="rm-side">Reservation</span>
-        <img src="img/gallery/special3/1.jpg" alt="카페테리어 사진" loading="lazy" decoding="async">
-        <strong>Reservation</strong>
-        <small>실시간 예약</small>
-        <span class="rm-side right">Reservation</span>
+      <a class="nx-card" href="sub2_room4.html" data-reveal>
+        <img src="img/gallery/room4/6.jpg" alt="퀸 침대에 앉아 책을 보는 두 아이" loading="lazy" decoding="async">
+        <span class="nx-txt"><em>02</em><small>BEDROOM &amp; PLAYROOM</small><strong>2층 침실 &amp; 플레이룸</strong></span>
+        <span class="nx-go" aria-hidden="true">→</span>
       </a>
     </div>
-    <div class="rm-book" data-reveal><a class="btn line" href="https://map.naver.com/p/entry/place/1362535268" target="_blank" rel="noopener">실시간 예약하기</a></div>
   </section>
 </main>
 <footer class="ft">
   <div class="in ft-in">
-    <img class="ft-logo" src="img/common/ft_logo.png" alt="원투플레이" loading="lazy">
+    <a class="ft-logo" href="index.html" aria-label="원투플레이 처음으로"><svg viewBox="14 28 132 76" aria-hidden="true"><path d="M22 96 H40 V70 L58 52 L76 70 V58 L98 36 L120 58 V96 H138"/><path d="M110 48 V38 H116 V54"/><circle cx="98" cy="50" r="4.5"/><path d="M92 96 V84 A6 6 0 0 1 104 84 V96"/></svg><span class="logo-ko">원투플레이</span><span class="logo-en">12PLAY</span></a>
     <div class="ft-info">
       <p>사업자등록번호 223-36-00844 · 대표 김현진</p>
       <p>농어촌민박신고번호 제 2220 호 · 통신판매업신고번호 제 2022-경기가평-24호</p>
@@ -199,6 +155,6 @@
     </div>
   </div>
 </footer>
-<script src="js/v8.js?v=mxrccxqr"></script>
+<script src="js/v8.js?v=mxsa8hrc"></script>
 </body>
 </html>
