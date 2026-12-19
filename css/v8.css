@@ -279,6 +279,7 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 
 .rm-thanks-tit { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 48px); line-height: 1.4; }
 .rm-thanks p + p { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 36px; margin-top: 18px; }
 .rm-thanks span { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.rm-thanks svg { flex: none; width: 26px; height: 26px; }
 .rm-thanks i { font-style: normal; font-size: 13px; letter-spacing: .1em; color: #f0cf8a; }
 .rm-thanks b { font: 400 28px/1 var(--serif-en); font-variant-numeric: lining-nums; }
 .rm-hero-txt { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; text-shadow: 0 1px 24px rgba(0, 0, 0, .3); pointer-events: none; }
@@ -361,6 +362,7 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 
 .rm-bath-copy { font-size: 14px; line-height: 2.1; color: var(--ink-60); }
 .rm-bath-small { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 34px; }
 .rm-bath-small img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.rm-bath-small img:only-child { aspect-ratio: 4 / 5; }
 .rm-bath-txt h3 { margin-top: 34px; font-size: 15px; font-weight: 500; }
 .rm-bath-amenity { margin-top: 10px; font-size: 13px; line-height: 1.9; color: var(--ink-60); }
 @media (max-width: 1024px) { .rm-bath-in { grid-template-columns: 1fr; gap: 40px; } }
@@ -385,6 +387,37 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 
 .plan .fp-note { fill: #c9bfb1; }
 .plan [marker-end] { stroke: #ddd5c9; }
 .plan figcaption { margin-top: 10px; font-size: 12px; color: var(--ink-60); }
+/* 공간 페이지의 큰 평면도 — 방이 링크라서 글씨·계단·벽은 클릭을 막지 않게 */
+.planmap { padding: 0 0 110px; scroll-margin-top: 90px; text-align: center; }
+.planmap-hint { font-family: var(--serif); font-size: 14px; color: #8f8576; }
+.planmap-floors { display: grid; grid-template-columns: 590fr 225fr; gap: 24px; margin-top: 48px; }
+.planmap svg { display: block; width: 100%; height: auto; }
+.planmap svg > :not(a) { pointer-events: none; }
+/* 단색: 방은 모두 같은 크림색, 벽·계단은 베이지 */
+.planmap [filter] { filter: none; }
+.planmap .fp-room { fill: #fbf9f4; transition: fill .3s; }
+.planmap .fp-wall { stroke: #c9bda9; stroke-width: 2; }
+.planmap .fp-win { stroke-width: 2.4; }
+.planmap .fp-winl { stroke-width: .7; }
+.planmap .fp-winl { stroke: #c9bda9; }
+.planmap .fp-door, .planmap .fp-step, .planmap [marker-end] { stroke: #d8cdbd; }
+.planmap marker path { fill: #c9bda9; }
+.planmap .fp-name { font-family: var(--serif); font-weight: 400; font-size: 12.5px !important; fill: #8f8576; }
+.planmap .fp-name[style] { font-size: 10.5px !important; }
+.planmap .fp-fl { font-size: 17px; fill: #8f8576; }
+.planmap .fp-note { fill: #b4aa9b; }
+.planmap a:hover .fp-room, .planmap a:focus-visible .fp-room { fill: #ebe5d8; }
+.planmap a:focus-visible { outline: none; }
+@media (max-width: 640px) {
+  .planmap { padding-bottom: 80px; }
+  .planmap-hint { font-size: 13px; }
+  .planmap-floors { grid-template-columns: 1fr; gap: 36px; margin-top: 32px; }
+  .planmap svg + svg { width: 40%; margin: 0 auto; }
+  .planmap .fp-name { font-size: 17px !important; }
+  .planmap .fp-name[style] { font-size: 16px !important; }
+  .planmap .fp-name[style*="12px"] { font-size: 13.5px !important; }
+  .planmap .fp-note { display: none; }
+}
 .fp-pin circle { fill: #8a7c62; }
 .fp-pin .fp-pulse { opacity: .25; transform-box: fill-box; transform-origin: center; animation: fp-pulse 2s ease-out infinite; }
 .fp-pin rect { fill: #2b2728; }
@@ -414,14 +447,23 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 
 /* 추천 여행 코스 — 날마다 한 칸, 시간 순으로 이어진 점선 */
 .crs { padding: 40px 0 100px; scroll-margin-top: 90px; }
 .crs + .crs { border-top: 1px solid rgba(43, 39, 40, .12); padding-top: 100px; }
-.crs-head { text-align: center; margin-bottom: 56px; }
+.crs-head { text-align: center; margin-bottom: 34px; }
 .crs-head h2 { margin-top: 10px; }
-.crs-lead { margin-top: 12px; font-size: 14px; color: var(--ink-60); }
+.crs-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+.crs-tabs button { height: 44px; padding: 0 24px; border: 1px solid rgba(43, 39, 40, .25); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+.crs-tabs button:hover { border-color: var(--leaf); }
+.crs-tabs button[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.crs-theme { text-align: center; animation: crs-in .5s ease both; }
+.crs-theme[hidden] { display: none; }
+@keyframes crs-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .crs-theme { animation: none; } }
+@media (max-width: 640px) { .crs-tabs { display: grid; grid-template-columns: 1fr 1fr; } .crs-tabs button { padding: 0 8px; } }
+.crs-lead { font-size: 14px; color: var(--ink-60); }
 /* 원투플레이 안: 빈 동그라미 · 바깥 여행지: 초록 동그라미 + 연초록 칸 */
 .crs-legend { display: flex; justify-content: center; gap: 22px; margin-top: 18px; font-size: 12px; color: var(--ink-60); }
 .crs-legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; border: 1px solid var(--pt); background: var(--bg); vertical-align: -1px; }
 .crs-legend .out::before { background: var(--leaf); border-color: var(--leaf); }
-.crs-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+.crs-days { margin-top: 44px; text-align: left; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
 .crs-day { background: #fbf9f4; padding: 34px 30px 26px; }
 .crs-dayname { font-family: var(--serif-en); font-size: 22px; letter-spacing: .14em; color: var(--leaf); margin-bottom: 22px; }
 .crs-day ol { list-style: none; }

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Jost:wght@400&family=Noto+Serif+KR:wght@400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="css/v8.css?v=mxui38xw">
+<link rel="stylesheet" href="css/v8.css?v=mxujftrv">
 </head>
 <body>
 <header id="hd">
@@ -22,6 +22,7 @@
     <div class="gnb-body">
       <ol class="gnb-list">
         <li><a class="gnb-tit" href="sub1_view.html">공간<small>SPACE</small></a>
+          <div class="gnb-grp"><span class="gnb-lab">전체</span><a href="sub1_view.html#plan">평면도</a></div>
           <div class="gnb-grp"><span class="gnb-lab">1층</span><a href="sub2_room1.html">거실 &amp; 주방 &amp; 화장실</a><a href="sub2_room2.html">정글룸</a><a href="sub3_special3.html">카페테리어</a><a href="sub2_room3.html">1층 침실</a><a href="sub3_special3.html#wc">야외 화장실</a></div>
           <div class="gnb-grp"><span class="gnb-lab">2층</span><a href="sub2_room4.html">2층 침실 &amp; 플레이룸</a></div>
           <div class="gnb-grp"><span class="gnb-lab">야외</span><a href="sub3_special1.html">정원 &amp; 모래놀이터</a><a href="sub3_special7.html">수영장(7, 8월) &amp; 야외 스파(6, 7, 8, 9월)</a><a href="sub3_special4.html">야외 바비큐</a><a href="sub3_special5.html">파이어핏</a><a href="landscape.html">집과 숲</a></div>
@@ -30,8 +31,8 @@
           <div class="gnb-grp"><a href="sub6_reser.html">요금과 이용 규정</a><a href="sub3_special6.html">어메니티 &amp; 침구 &amp; 조식</a><a href="sub6_notice.html">공지사항</a></div>
         </li>
         <li><a class="gnb-tit" href="sub4_tour.html">주변여행지<small>TOUR</small></a>
-          <div class="gnb-grp"><span class="gnb-lab">코스</span><a href="sub4_course.html#course1">1박 2일 코스</a><a href="sub4_course.html#course2">2박 3일 코스</a></div>
-          <div class="gnb-grp"><span class="gnb-lab">여행지</span><a href="sub4_tour.html#spot1">아침고요수목원</a><a href="sub4_tour.html#spot2">초콜릿연구소 뮤지엄</a><a href="sub4_tour.html#spot3">남이섬</a><a href="sub4_tour.html#spot7">가평 레일바이크</a><a href="sub4_tour.html#spot4">쁘띠프랑스</a><a href="sub4_tour.html#spot5">피노키오와 다빈치</a><a href="sub4_tour.html#spot6">애니메이션 박물관</a></div>
+          <div class="gnb-grp"><span class="gnb-lab">코스</span><a href="sub4_course.html">추천 여행 코스(1박 2일, 2박 3일)</a></div>
+          <div class="gnb-grp"><span class="gnb-lab">여행지</span><a href="sub4_tour.html#spot1">아침고요수목원</a><a href="sub4_tour.html#spot8">아침고요가족동물원</a><a href="sub4_tour.html#spot2">초콜릿연구소 뮤지엄</a><a href="sub4_tour.html#spot3">남이섬</a><a href="sub4_tour.html#spot7">가평 레일바이크</a><a href="sub4_tour.html#spot4">쁘띠프랑스</a><a href="sub4_tour.html#spot5">피노키오와 다빈치</a><a href="sub4_tour.html#spot6">애니메이션 박물관</a></div>
         </li>
         <li><a class="gnb-tit" href="sub5_map.html">오시는길<small>LOCATION</small></a>
           <div class="gnb-grp"><a href="sub5_map.html">오시는 길</a></div>
@@ -83,51 +84,203 @@
       <header class="crs-head" data-reveal>
         <p class="eyebrow">1 NIGHT 2 DAYS</p>
         <h2>1박 2일</h2>
+        <div class="crs-tabs" role="group" aria-label="1박 2일 코스 고르기">
+          <button type="button" aria-pressed="true">초록 산책</button>
+          <button type="button" aria-pressed="false">동물 친구</button>
+          <button type="button" aria-pressed="false">섬과 철길</button>
+          <button type="button" aria-pressed="false">집에서 실컷</button>
+        </div>
+      </header>
+      <div class="crs-theme" aria-label="초록 산책">
         <p class="crs-lead">수목원 산책과 초콜릿 만들기, 그 사이에는 집에서 실컷 놀기</p>
         <p class="crs-legend"><span>원투플레이 안에서</span><span class="out">바깥 여행지</span></p>
-      </header>
-      <div class="crs-days">
-        <div class="crs-day" data-reveal>
-          <p class="crs-dayname">DAY 1</p>
-          <ol>
-            <li class="out">
-              <span class="crs-when">오전<i>바깥 여행지</i></span>
-              <a class="crs-stop" href="sub4_tour.html#spot1"><img src="img/tour/calm.jpg" alt="아침고요수목원" loading="lazy" decoding="async"><span><strong>아침고요수목원</strong><small>펜션에서 차로 20분. 주제 정원과 잣나무 숲길을 천천히 걸어요.</small></span></a>
-            </li>
-            <li>
-              <span class="crs-when">15:00<i>원투플레이</i></span>
-              <a class="crs-stop" href="sub2_room2.html"><img style="object-position:50% 70%" src="img/gallery/2026/jungle/7335.jpg" alt="정글룸" loading="lazy" decoding="async"><span><strong>입실 · 정글룸</strong><small>짐을 풀자마자 아이들은 정글짐과 미끄럼틀이 있는 정글룸으로.</small></span></a>
-            </li>
-            <li>
-              <span class="crs-when">오후<i>원투플레이</i></span>
-              <a class="crs-stop" href="sub3_special1.html"><img src="img/gallery/2026/sand/7259.jpg" alt="천막 아래 모래놀이터" loading="lazy" decoding="async"><span><strong>정원 &amp; 모래놀이터</strong><small>해가 남아 있으면 마당의 모래놀이터에서 한 번 더.</small></span></a>
-            </li>
-            <li>
-              <span class="crs-when">저녁<i>원투플레이</i></span>
-              <a class="crs-stop" href="sub3_special4.html"><img style="object-position:50% 75%" src="img/gallery/2026/bbq/4765.jpg" alt="야외 바비큐장" loading="lazy" decoding="async"><span><strong>야외 바비큐</strong><small>폴딩도어를 열고 가스 그릴로 저녁을 구워요. 그릴은 오후 9시까지.</small></span></a>
-            </li>
-            <li>
-              <span class="crs-when">밤<i>원투플레이</i></span>
-              <a class="crs-stop" href="sub3_special7.html#spa"><img src="img/gallery/special7/2-smooth.jpg" alt="알전구 아래 온수 버블스파풀" loading="lazy" decoding="async"><span><strong>야외 스파</strong><small>6, 7, 8, 9월이라면 온수 스파에서 하루를 마무리해요.</small></span></a>
-            </li>
-          </ol>
+        <div class="crs-days">
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 1</p>
+            <ol>
+              <li class="out">
+                <span class="crs-when">오전<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot1"><img src="img/tour/calm.jpg" alt="아침고요수목원" loading="lazy" decoding="async"><span><strong>아침고요수목원</strong><small>펜션에서 차로 20분. 주제 정원과 잣나무 숲길을 천천히 걸어요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">15:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub2_room2.html"><img style="object-position:50% 70%" src="img/gallery/2026/jungle/7335.jpg" alt="정글룸" loading="lazy" decoding="async"><span><strong>입실 · 정글룸</strong><small>짐을 풀자마자 아이들은 정글짐과 미끄럼틀이 있는 정글룸으로.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">오후<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special1.html"><img src="img/gallery/2026/sand/7259.jpg" alt="천막 아래 모래놀이터" loading="lazy" decoding="async"><span><strong>정원 &amp; 모래놀이터</strong><small>해가 남아 있으면 마당의 모래놀이터에서 한 번 더.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">저녁<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special4.html"><img style="object-position:50% 75%" src="img/gallery/2026/bbq/4765.jpg" alt="야외 바비큐장" loading="lazy" decoding="async"><span><strong>야외 바비큐</strong><small>폴딩도어를 열고 가스 그릴로 저녁을 구워요. 그릴은 오후 9시까지.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">밤<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special7.html#spa"><img src="img/gallery/special7/2-smooth.jpg" alt="알전구 아래 온수 버블스파풀" loading="lazy" decoding="async"><span><strong>야외 스파</strong><small>6, 7, 8, 9월이라면 온수 스파에서 하루를 마무리해요.</small></span></a>
+              </li>
+            </ol>
+          </div>
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 2</p>
+            <ol>
+              <li>
+                <span class="crs-when">아침<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special6.html#breakfast"><img style="object-position:50% 72%" src="img/gallery/2026/kitchen/4224.jpg" alt="조식" loading="lazy" decoding="async"><span><strong>조식</strong><small>식빵과 잼, 우유, 계란, 시리얼을 제공해요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">11:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub6_reser.html"><span><strong>퇴실</strong><small>객실을 정리하고 퇴실 점검을 받아 주세요.</small></span></a>
+              </li>
+              <li class="out">
+                <span class="crs-when">점심 무렵<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot2"><img src="img/tour/choco.jpg" alt="초콜릿연구소 뮤지엄" loading="lazy" decoding="async"><span><strong>초콜릿연구소 뮤지엄</strong><small>펜션에서 차로 25분. 나만의 초콜릿 만들기 체험을 하고 집으로.</small></span></a>
+              </li>
+            </ol>
+          </div>
         </div>
-        <div class="crs-day" data-reveal>
-          <p class="crs-dayname">DAY 2</p>
-          <ol>
-            <li>
-              <span class="crs-when">아침<i>원투플레이</i></span>
-              <a class="crs-stop" href="sub3_special6.html#breakfast"><img style="object-position:50% 72%" src="img/gallery/2026/kitchen/4224.jpg" alt="조식" loading="lazy" decoding="async"><span><strong>조식</strong><small>식빵과 잼, 우유, 계란, 시리얼을 제공해요. 장 보러 나갈 필요가 없어요.</small></span></a>
-            </li>
-            <li>
-              <span class="crs-when">11:00<i>원투플레이</i></span>
-              <a class="crs-stop" href="sub6_reser.html"><span><strong>퇴실</strong><small>객실을 정리하고 퇴실 점검을 받아 주세요.</small></span></a>
-            </li>
-            <li class="out">
-              <span class="crs-when">점심 무렵<i>바깥 여행지</i></span>
-              <a class="crs-stop" href="sub4_tour.html#spot2"><img src="img/tour/choco.jpg" alt="초콜릿연구소 뮤지엄" loading="lazy" decoding="async"><span><strong>초콜릿연구소 뮤지엄</strong><small>펜션에서 차로 25분. 나만의 초콜릿 만들기 체험을 하고 집으로.</small></span></a>
-            </li>
-          </ol>
+      </div>
+      <div class="crs-theme" aria-label="동물 친구" hidden>
+        <p class="crs-lead">동물원과 수목원이 바로 옆이라 한 번에 둘러보는 하루</p>
+        <p class="crs-legend"><span>원투플레이 안에서</span><span class="out">바깥 여행지</span></p>
+        <div class="crs-days">
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 1</p>
+            <ol>
+              <li class="out">
+                <span class="crs-when">오전<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot8"><img src="img/tour/zoo.jpg" alt="아침고요가족동물원" loading="lazy" decoding="async"><span><strong>아침고요가족동물원</strong><small>펜션에서 차로 20분. 알파카와 앵무새, 아기 염소를 만나요.</small></span></a>
+              </li>
+              <li class="out">
+                <span class="crs-when">점심 무렵<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot1"><img src="img/tour/calm.jpg" alt="아침고요수목원" loading="lazy" decoding="async"><span><strong>아침고요수목원</strong><small>동물원 바로 옆이에요. 동물원 입장권을 보여 주면 수목원 입장료가 2,000원 할인돼요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">15:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub2_room4.html#playroom"><img style="object-position:50% 70%" src="img/gallery/2026/upstairs/4452.jpg" alt="2층 플레이룸" loading="lazy" decoding="async"><span><strong>입실 · 2층 플레이룸</strong><small>범퍼카와 소꿉놀이 주방이 있는 2층에서 쉬엄쉬엄 놀아요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">저녁<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special4.html"><img style="object-position:50% 75%" src="img/gallery/2026/bbq/4765.jpg" alt="야외 바비큐장" loading="lazy" decoding="async"><span><strong>야외 바비큐</strong><small>폴딩도어를 열고 가스 그릴로 저녁을 구워요. 그릴은 오후 9시까지.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">밤<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special5.html"><img style="object-position:50% 60%" src="img/gallery/2026/fire/4857.jpg" alt="불 위에서 굽는 마시멜로" loading="lazy" decoding="async"><span><strong>파이어핏</strong><small>화목난로에 마시멜로를 구워요. 7, 8월에는 파이어핏을 쓸 수 없어요.</small></span></a>
+              </li>
+            </ol>
+          </div>
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 2</p>
+            <ol>
+              <li>
+                <span class="crs-when">아침<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special6.html#breakfast"><img style="object-position:50% 72%" src="img/gallery/2026/kitchen/4224.jpg" alt="조식" loading="lazy" decoding="async"><span><strong>조식</strong><small>식빵과 잼, 우유, 계란, 시리얼을 제공해요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">오전<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub2_room2.html"><img style="object-position:50% 70%" src="img/gallery/2026/jungle/7335.jpg" alt="정글룸" loading="lazy" decoding="async"><span><strong>정글룸</strong><small>정글룸의 동물 인형들과도 인사해요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">11:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub6_reser.html"><span><strong>퇴실</strong><small>객실을 정리하고 퇴실 점검을 받아 주세요.</small></span></a>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="crs-theme" aria-label="섬과 철길" hidden>
+        <p class="crs-lead">첫날은 집에서 놀고, 다음 날은 레일바이크와 남이섬으로</p>
+        <p class="crs-legend"><span>원투플레이 안에서</span><span class="out">바깥 여행지</span></p>
+        <div class="crs-days">
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 1</p>
+            <ol>
+              <li>
+                <span class="crs-when">15:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special1.html"><img src="img/gallery/2026/sand/7259.jpg" alt="천막 아래 모래놀이터" loading="lazy" decoding="async"><span><strong>입실 · 정원 &amp; 모래놀이터</strong><small>도착하면 먼저 마당으로. 모래 포크레인과 축구 골대가 기다려요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">오후<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub2_room2.html"><img style="object-position:50% 70%" src="img/gallery/2026/jungle/7335.jpg" alt="정글룸" loading="lazy" decoding="async"><span><strong>정글룸</strong><small>손을 씻고 정글짐과 나무 오두막으로 이어서 놀아요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">저녁<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special4.html"><img style="object-position:50% 75%" src="img/gallery/2026/bbq/4765.jpg" alt="야외 바비큐장" loading="lazy" decoding="async"><span><strong>야외 바비큐</strong><small>폴딩도어를 열고 가스 그릴로 저녁을 구워요. 그릴은 오후 9시까지.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">밤<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special5.html"><img style="object-position:50% 60%" src="img/gallery/2026/fire/4857.jpg" alt="불 위에서 굽는 마시멜로" loading="lazy" decoding="async"><span><strong>파이어핏</strong><small>화목난로에 마시멜로를 구워요. 7, 8월에는 파이어핏을 쓸 수 없어요.</small></span></a>
+              </li>
+            </ol>
+          </div>
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 2</p>
+            <ol>
+              <li>
+                <span class="crs-when">아침<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special6.html#breakfast"><img style="object-position:50% 72%" src="img/gallery/2026/kitchen/4224.jpg" alt="조식" loading="lazy" decoding="async"><span><strong>조식</strong><small>식빵과 잼, 우유, 계란, 시리얼을 제공해요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">11:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub6_reser.html"><span><strong>퇴실</strong><small>객실을 정리하고 퇴실 점검을 받아 주세요.</small></span></a>
+              </li>
+              <li class="out">
+                <span class="crs-when">점심 무렵<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot7"><img src="img/tour/railbike.jpg" alt="가평 레일바이크" loading="lazy" decoding="async"><span><strong>가평 레일바이크</strong><small>펜션에서 차로 30분. 북한강 철교를 건너는 왕복 8km 전동 레일바이크예요.</small></span></a>
+              </li>
+              <li class="out">
+                <span class="crs-when">오후<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot3"><img src="img/tour/nami.jpg" alt="남이섬" loading="lazy" decoding="async"><span><strong>남이섬</strong><small>레일바이크처럼 가평읍 쪽이라 이어서 다녀오기 좋아요.</small></span></a>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="crs-theme" aria-label="집에서 실컷" hidden>
+        <p class="crs-lead">멀리 가지 않아도 하루가 꽉 차는, 집과 마당에서만 노는 코스</p>
+        <p class="crs-legend"><span>원투플레이 안에서</span><span class="out">바깥 여행지</span></p>
+        <div class="crs-days">
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 1</p>
+            <ol>
+              <li>
+                <span class="crs-when">15:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub2_room2.html"><img style="object-position:50% 70%" src="img/gallery/2026/jungle/7335.jpg" alt="정글룸" loading="lazy" decoding="async"><span><strong>입실 · 정글룸</strong><small>정글짐과 미끄럼틀부터 한 바퀴.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">오후<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special7.html#pool"><img src="img/gallery/special7/4.jpg" alt="공룡 풍선이 있는 야외 수영장" loading="lazy" decoding="async"><span><strong>야외 수영장</strong><small>7, 8월에는 마당 수영장에서 물놀이. 다른 계절에는 모래놀이터로.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">저녁<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special4.html"><img style="object-position:50% 75%" src="img/gallery/2026/bbq/4765.jpg" alt="야외 바비큐장" loading="lazy" decoding="async"><span><strong>야외 바비큐</strong><small>폴딩도어를 열고 가스 그릴로 저녁을 구워요. 그릴은 오후 9시까지.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">밤<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special7.html#spa"><img src="img/gallery/special7/2-smooth.jpg" alt="알전구 아래 온수 버블스파풀" loading="lazy" decoding="async"><span><strong>야외 스파</strong><small>6, 7, 8, 9월이라면 온수 스파에서 하루를 마무리해요.</small></span></a>
+              </li>
+            </ol>
+          </div>
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 2</p>
+            <ol>
+              <li>
+                <span class="crs-when">아침<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special6.html#breakfast"><img style="object-position:50% 72%" src="img/gallery/2026/kitchen/4224.jpg" alt="조식" loading="lazy" decoding="async"><span><strong>조식</strong><small>식빵과 잼, 우유, 계란, 시리얼을 제공해요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">오전<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub2_room4.html#playroom"><img style="object-position:50% 70%" src="img/gallery/2026/upstairs/4452.jpg" alt="2층 플레이룸" loading="lazy" decoding="async"><span><strong>2층 플레이룸</strong><small>범퍼카와 공사장 놀이, 블록 벽까지 남김없이 놀아요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">퇴실 전<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special3.html"><img src="img/gallery/2026/cafe/7352-zoom.jpg" alt="정원이 내다보이는 카페테리어 창가 테이블" loading="lazy" decoding="async"><span><strong>카페테리어</strong><small>아이들이 노는 동안 어른은 창가에서 커피 한 잔.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">11:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub6_reser.html"><span><strong>퇴실</strong><small>객실을 정리하고 퇴실 점검을 받아 주세요.</small></span></a>
+              </li>
+            </ol>
+          </div>
         </div>
       </div>
     </div>
@@ -138,64 +291,259 @@
       <header class="crs-head" data-reveal>
         <p class="eyebrow">2 NIGHTS 3 DAYS</p>
         <h2>2박 3일</h2>
+        <div class="crs-tabs" role="group" aria-label="2박 3일 코스 고르기">
+          <button type="button" aria-pressed="true">동화 마을</button>
+          <button type="button" aria-pressed="false">동물과 정원</button>
+          <button type="button" aria-pressed="false">섬과 철길</button>
+          <button type="button" aria-pressed="false">비 와도 괜찮은</button>
+        </div>
+      </header>
+      <div class="crs-theme" aria-label="동화 마을">
         <p class="crs-lead">하루는 집에서, 하루는 동화 마을로, 마지막 날은 섬으로</p>
         <p class="crs-legend"><span>원투플레이 안에서</span><span class="out">바깥 여행지</span></p>
-      </header>
-      <div class="crs-days">
-        <div class="crs-day" data-reveal>
-          <p class="crs-dayname">DAY 1</p>
-          <ol>
-            <li>
-              <span class="crs-when">15:00<i>원투플레이</i></span>
-              <a class="crs-stop" href="sub2_room4.html"><img style="object-position:50% 70%" src="img/gallery/2026/upstairs/4452.jpg" alt="2층 플레이룸" loading="lazy" decoding="async"><span><strong>입실 · 2층 플레이룸</strong><small>첫날은 멀리 가지 않고 집 안 놀이부터. 2층 플레이룸과 정글룸을 차례로.</small></span></a>
-            </li>
-            <li>
-              <span class="crs-when">저녁<i>원투플레이</i></span>
-              <a class="crs-stop" href="sub3_special4.html"><img style="object-position:50% 75%" src="img/gallery/2026/bbq/4765.jpg" alt="야외 바비큐장" loading="lazy" decoding="async"><span><strong>야외 바비큐</strong><small>가스 그릴로 굽는 첫날 저녁. 그릴은 오후 9시까지.</small></span></a>
-            </li>
-            <li>
-              <span class="crs-when">밤<i>원투플레이</i></span>
-              <a class="crs-stop" href="sub3_special5.html"><img style="object-position:50% 60%" src="img/gallery/2026/fire/4857.jpg" alt="불 위에서 굽는 마시멜로" loading="lazy" decoding="async"><span><strong>파이어핏</strong><small>화목난로에 마시멜로를 구워요. 7, 8월에는 파이어핏을 쓸 수 없어요.</small></span></a>
-            </li>
-          </ol>
+        <div class="crs-days">
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 1</p>
+            <ol>
+              <li>
+                <span class="crs-when">15:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub2_room4.html#playroom"><img style="object-position:50% 70%" src="img/gallery/2026/upstairs/4452.jpg" alt="2층 플레이룸" loading="lazy" decoding="async"><span><strong>입실 · 2층 플레이룸</strong><small>첫날은 멀리 가지 않고 집 안 놀이부터. 2층 플레이룸과 정글룸을 차례로.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">저녁<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special4.html"><img style="object-position:50% 75%" src="img/gallery/2026/bbq/4765.jpg" alt="야외 바비큐장" loading="lazy" decoding="async"><span><strong>야외 바비큐</strong><small>폴딩도어를 열고 가스 그릴로 저녁을 구워요. 그릴은 오후 9시까지.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">밤<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special5.html"><img style="object-position:50% 60%" src="img/gallery/2026/fire/4857.jpg" alt="불 위에서 굽는 마시멜로" loading="lazy" decoding="async"><span><strong>파이어핏</strong><small>화목난로에 마시멜로를 구워요. 7, 8월에는 파이어핏을 쓸 수 없어요.</small></span></a>
+              </li>
+            </ol>
+          </div>
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 2</p>
+            <ol>
+              <li>
+                <span class="crs-when">아침<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special6.html#breakfast"><img style="object-position:50% 72%" src="img/gallery/2026/kitchen/4224.jpg" alt="조식" loading="lazy" decoding="async"><span><strong>조식</strong><small>식빵과 잼, 우유, 계란, 시리얼을 제공해요. 연박이라도 한 번 제공돼요.</small></span></a>
+              </li>
+              <li class="out">
+                <span class="crs-when">오전<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot4"><img src="img/tour/petite.jpg" alt="쁘띠프랑스" loading="lazy" decoding="async"><span><strong>쁘띠프랑스</strong><small>펜션에서 차로 40분. 어린왕자와 프랑스풍 마을을 둘러봐요.</small></span></a>
+              </li>
+              <li class="out">
+                <span class="crs-when">오후<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot5"><img src="img/tour/pinocchio.jpg" alt="피노키오와 다빈치" loading="lazy" decoding="async"><span><strong>피노키오와 다빈치</strong><small>쁘띠프랑스 바로 옆 이탈리아 마을이라 차를 옮기지 않고 이어서 둘러봐요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">밤<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special7.html#spa"><img src="img/gallery/special7/2-smooth.jpg" alt="알전구 아래 온수 버블스파풀" loading="lazy" decoding="async"><span><strong>야외 스파</strong><small>6, 7, 8, 9월이라면 온수 스파에서 하루를 마무리해요.</small></span></a>
+              </li>
+            </ol>
+          </div>
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 3</p>
+            <ol>
+              <li>
+                <span class="crs-when">아침<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special1.html"><img src="img/gallery/2026/sand/7259.jpg" alt="천막 아래 모래놀이터" loading="lazy" decoding="async"><span><strong>정원 &amp; 모래놀이터</strong><small>떠나기 전 마지막으로 마당에서 한바탕.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">11:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub6_reser.html"><span><strong>퇴실</strong><small>객실을 정리하고 퇴실 점검을 받아 주세요.</small></span></a>
+              </li>
+              <li class="out">
+                <span class="crs-when">오후<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot3"><img src="img/tour/nami.jpg" alt="남이섬" loading="lazy" decoding="async"><span><strong>남이섬</strong><small>펜션에서 차로 30분. 그림책 놀이터와 자전거로 여행을 마무리해요.</small></span></a>
+              </li>
+            </ol>
+          </div>
         </div>
-        <div class="crs-day" data-reveal>
-          <p class="crs-dayname">DAY 2</p>
-          <ol>
-            <li>
-              <span class="crs-when">아침<i>원투플레이</i></span>
-              <a class="crs-stop" href="sub3_special6.html#breakfast"><img style="object-position:50% 72%" src="img/gallery/2026/kitchen/4224.jpg" alt="조식" loading="lazy" decoding="async"><span><strong>조식</strong><small>조식 재료는 연박이라도 한 번 제공돼요.</small></span></a>
-            </li>
-            <li class="out">
-              <span class="crs-when">오전<i>바깥 여행지</i></span>
-              <a class="crs-stop" href="sub4_tour.html#spot4"><img src="img/tour/petite.jpg" alt="쁘띠프랑스" loading="lazy" decoding="async"><span><strong>쁘띠프랑스</strong><small>펜션에서 차로 40분. 어린왕자와 프랑스풍 마을을 둘러봐요.</small></span></a>
-            </li>
-            <li class="out">
-              <span class="crs-when">오후<i>바깥 여행지</i></span>
-              <a class="crs-stop" href="sub4_tour.html#spot5"><img src="img/tour/pinocchio.jpg" alt="피노키오와 다빈치" loading="lazy" decoding="async"><span><strong>피노키오와 다빈치</strong><small>쁘띠프랑스 바로 옆 이탈리아 마을이라 차를 옮기지 않고 이어서 둘러봐요.</small></span></a>
-            </li>
-            <li>
-              <span class="crs-when">저녁<i>원투플레이</i></span>
-              <a class="crs-stop" href="sub3_special7.html#spa"><img src="img/gallery/special7/2-smooth.jpg" alt="알전구 아래 온수 버블스파풀" loading="lazy" decoding="async"><span><strong>야외 스파</strong><small>돌아와서는 마당에서 쉬기. 6, 7, 8, 9월에는 온수 스파를 데워 드려요.</small></span></a>
-            </li>
-          </ol>
+      </div>
+      <div class="crs-theme" aria-label="동물과 정원" hidden>
+        <p class="crs-lead">이동이 짧아 어린 아이와 다니기 좋은 사흘</p>
+        <p class="crs-legend"><span>원투플레이 안에서</span><span class="out">바깥 여행지</span></p>
+        <div class="crs-days">
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 1</p>
+            <ol>
+              <li>
+                <span class="crs-when">15:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub2_room2.html"><img style="object-position:50% 70%" src="img/gallery/2026/jungle/7335.jpg" alt="정글룸" loading="lazy" decoding="async"><span><strong>입실 · 정글룸</strong><small>짐을 풀고 정글짐과 미끄럼틀부터.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">오후<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special1.html"><img src="img/gallery/2026/sand/7259.jpg" alt="천막 아래 모래놀이터" loading="lazy" decoding="async"><span><strong>정원 &amp; 모래놀이터</strong><small>해가 남아 있으면 마당의 모래놀이터로.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">저녁<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special4.html"><img style="object-position:50% 75%" src="img/gallery/2026/bbq/4765.jpg" alt="야외 바비큐장" loading="lazy" decoding="async"><span><strong>야외 바비큐</strong><small>폴딩도어를 열고 가스 그릴로 저녁을 구워요. 그릴은 오후 9시까지.</small></span></a>
+              </li>
+            </ol>
+          </div>
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 2</p>
+            <ol>
+              <li>
+                <span class="crs-when">아침<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special6.html#breakfast"><img style="object-position:50% 72%" src="img/gallery/2026/kitchen/4224.jpg" alt="조식" loading="lazy" decoding="async"><span><strong>조식</strong><small>식빵과 잼, 우유, 계란, 시리얼을 제공해요. 연박이라도 한 번 제공돼요.</small></span></a>
+              </li>
+              <li class="out">
+                <span class="crs-when">오전<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot8"><img src="img/tour/zoo.jpg" alt="아침고요가족동물원" loading="lazy" decoding="async"><span><strong>아침고요가족동물원</strong><small>펜션에서 차로 20분. 알파카와 앵무새, 아기 염소를 만나요.</small></span></a>
+              </li>
+              <li class="out">
+                <span class="crs-when">오후<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot1"><img src="img/tour/calm.jpg" alt="아침고요수목원" loading="lazy" decoding="async"><span><strong>아침고요수목원</strong><small>동물원 바로 옆 수목원에서 정원과 숲길을 걸어요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">밤<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special5.html"><img style="object-position:50% 60%" src="img/gallery/2026/fire/4857.jpg" alt="불 위에서 굽는 마시멜로" loading="lazy" decoding="async"><span><strong>파이어핏</strong><small>화목난로에 마시멜로를 구워요. 7, 8월에는 파이어핏을 쓸 수 없어요.</small></span></a>
+              </li>
+            </ol>
+          </div>
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 3</p>
+            <ol>
+              <li>
+                <span class="crs-when">아침<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub2_room4.html#playroom"><img style="object-position:50% 70%" src="img/gallery/2026/upstairs/4452.jpg" alt="2층 플레이룸" loading="lazy" decoding="async"><span><strong>2층 플레이룸</strong><small>마지막 날 아침은 2층 플레이룸에서.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">11:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub6_reser.html"><span><strong>퇴실</strong><small>객실을 정리하고 퇴실 점검을 받아 주세요.</small></span></a>
+              </li>
+              <li class="out">
+                <span class="crs-when">점심 무렵<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot2"><img src="img/tour/choco.jpg" alt="초콜릿연구소 뮤지엄" loading="lazy" decoding="async"><span><strong>초콜릿연구소 뮤지엄</strong><small>펜션에서 차로 25분. 초콜릿을 만들고 집으로.</small></span></a>
+              </li>
+            </ol>
+          </div>
         </div>
-        <div class="crs-day" data-reveal>
-          <p class="crs-dayname">DAY 3</p>
-          <ol>
-            <li>
-              <span class="crs-when">아침<i>원투플레이</i></span>
-              <a class="crs-stop" href="sub3_special1.html"><img src="img/gallery/2026/sand/7259.jpg" alt="천막 아래 모래놀이터" loading="lazy" decoding="async"><span><strong>정원 &amp; 모래놀이터</strong><small>떠나기 전 마지막으로 마당에서 한바탕.</small></span></a>
-            </li>
-            <li>
-              <span class="crs-when">11:00<i>원투플레이</i></span>
-              <a class="crs-stop" href="sub6_reser.html"><span><strong>퇴실</strong><small>객실을 정리하고 퇴실 점검을 받아 주세요.</small></span></a>
-            </li>
-            <li class="out">
-              <span class="crs-when">오후<i>바깥 여행지</i></span>
-              <a class="crs-stop" href="sub4_tour.html#spot3"><img src="img/tour/nami.jpg" alt="남이섬" loading="lazy" decoding="async"><span><strong>남이섬</strong><small>펜션에서 차로 30분. 그림책 놀이터와 자전거로 여행을 마무리해요.</small></span></a>
-            </li>
-          </ol>
+      </div>
+      <div class="crs-theme" aria-label="섬과 철길" hidden>
+        <p class="crs-lead">오는 길에 초콜릿, 둘째 날은 북한강을 따라 섬과 철길로</p>
+        <p class="crs-legend"><span>원투플레이 안에서</span><span class="out">바깥 여행지</span></p>
+        <div class="crs-days">
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 1</p>
+            <ol>
+              <li class="out">
+                <span class="crs-when">점심 무렵<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot2"><img src="img/tour/choco.jpg" alt="초콜릿연구소 뮤지엄" loading="lazy" decoding="async"><span><strong>초콜릿연구소 뮤지엄</strong><small>펜션까지 차로 25분. 초콜릿을 만들고 펜션으로 와요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">15:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub2_room4.html#playroom"><img style="object-position:50% 70%" src="img/gallery/2026/upstairs/4452.jpg" alt="2층 플레이룸" loading="lazy" decoding="async"><span><strong>입실 · 2층 플레이룸</strong><small>범퍼카를 타고 소꿉놀이 주방에서 저녁 전까지 놀아요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">저녁<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special4.html"><img style="object-position:50% 75%" src="img/gallery/2026/bbq/4765.jpg" alt="야외 바비큐장" loading="lazy" decoding="async"><span><strong>야외 바비큐</strong><small>폴딩도어를 열고 가스 그릴로 저녁을 구워요. 그릴은 오후 9시까지.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">밤<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special7.html#spa"><img src="img/gallery/special7/2-smooth.jpg" alt="알전구 아래 온수 버블스파풀" loading="lazy" decoding="async"><span><strong>야외 스파</strong><small>6, 7, 8, 9월이라면 온수 스파에서 하루를 마무리해요.</small></span></a>
+              </li>
+            </ol>
+          </div>
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 2</p>
+            <ol>
+              <li>
+                <span class="crs-when">아침<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special6.html#breakfast"><img style="object-position:50% 72%" src="img/gallery/2026/kitchen/4224.jpg" alt="조식" loading="lazy" decoding="async"><span><strong>조식</strong><small>식빵과 잼, 우유, 계란, 시리얼을 제공해요. 연박이라도 한 번 제공돼요.</small></span></a>
+              </li>
+              <li class="out">
+                <span class="crs-when">오전<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot3"><img src="img/tour/nami.jpg" alt="남이섬" loading="lazy" decoding="async"><span><strong>남이섬</strong><small>펜션에서 차로 30분. 그림책 놀이터와 자전거를 즐겨요.</small></span></a>
+              </li>
+              <li class="out">
+                <span class="crs-when">오후<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot7"><img src="img/tour/railbike.jpg" alt="가평 레일바이크" loading="lazy" decoding="async"><span><strong>가평 레일바이크</strong><small>남이섬처럼 가평읍 쪽이에요. 북한강 철교를 건너는 왕복 8km 코스.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">밤<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special5.html"><img style="object-position:50% 60%" src="img/gallery/2026/fire/4857.jpg" alt="불 위에서 굽는 마시멜로" loading="lazy" decoding="async"><span><strong>파이어핏</strong><small>화목난로에 마시멜로를 구워요. 7, 8월에는 파이어핏을 쓸 수 없어요.</small></span></a>
+              </li>
+            </ol>
+          </div>
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 3</p>
+            <ol>
+              <li>
+                <span class="crs-when">아침<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub2_room2.html"><img style="object-position:50% 70%" src="img/gallery/2026/jungle/7335.jpg" alt="정글룸" loading="lazy" decoding="async"><span><strong>정글룸</strong><small>정글짐에서 마지막으로 한 번 더.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">11:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub6_reser.html"><span><strong>퇴실</strong><small>객실을 정리하고 퇴실 점검을 받아 주세요.</small></span></a>
+              </li>
+              <li class="out">
+                <span class="crs-when">점심 무렵<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot1"><img src="img/tour/calm.jpg" alt="아침고요수목원" loading="lazy" decoding="async"><span><strong>아침고요수목원</strong><small>펜션에서 차로 20분. 천천히 걷고 집으로.</small></span></a>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="crs-theme" aria-label="비 와도 괜찮은" hidden>
+        <p class="crs-lead">날씨가 궂어도 즐길 수 있는 실내 위주 코스</p>
+        <p class="crs-legend"><span>원투플레이 안에서</span><span class="out">바깥 여행지</span></p>
+        <div class="crs-days">
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 1</p>
+            <ol>
+              <li class="out">
+                <span class="crs-when">점심 무렵<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot2"><img src="img/tour/choco.jpg" alt="초콜릿연구소 뮤지엄" loading="lazy" decoding="async"><span><strong>초콜릿연구소 뮤지엄</strong><small>펜션까지 차로 25분. 실내에서 초콜릿 만들기 체험을 해요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">15:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub2_room2.html"><img style="object-position:50% 70%" src="img/gallery/2026/jungle/7335.jpg" alt="정글룸" loading="lazy" decoding="async"><span><strong>입실 · 정글룸</strong><small>집 안에 있는 이층 놀이터라 비가 와도 뛰어놀 수 있어요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">저녁<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special4.html"><img style="object-position:50% 75%" src="img/gallery/2026/bbq/4765.jpg" alt="야외 바비큐장" loading="lazy" decoding="async"><span><strong>야외 바비큐</strong><small>폴딩도어를 열고 가스 그릴로 저녁을 구워요. 그릴은 오후 9시까지.</small></span></a>
+              </li>
+            </ol>
+          </div>
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 2</p>
+            <ol>
+              <li>
+                <span class="crs-when">아침<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special6.html#breakfast"><img style="object-position:50% 72%" src="img/gallery/2026/kitchen/4224.jpg" alt="조식" loading="lazy" decoding="async"><span><strong>조식</strong><small>식빵과 잼, 우유, 계란, 시리얼을 제공해요. 연박이라도 한 번 제공돼요.</small></span></a>
+              </li>
+              <li class="out">
+                <span class="crs-when">오전<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot6"><img src="img/tour/animation.jpg" alt="애니메이션 박물관" loading="lazy" decoding="async"><span><strong>애니메이션 박물관</strong><small>펜션에서 차로 50분. 옛날 만화 가게와 애니메이션 체험을 둘러봐요.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">오후<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub2_room4.html#playroom"><img style="object-position:50% 70%" src="img/gallery/2026/upstairs/4452.jpg" alt="2층 플레이룸" loading="lazy" decoding="async"><span><strong>2층 플레이룸</strong><small>돌아와서는 범퍼카와 공사장 놀이, 블록 벽으로.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">저녁<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub3_special3.html"><img src="img/gallery/2026/cafe/7352-zoom.jpg" alt="정원이 내다보이는 카페테리어 창가 테이블" loading="lazy" decoding="async"><span><strong>카페테리어</strong><small>낮에는 카페, 밤에는 와인바처럼 쓰는 공간에서 느긋하게.</small></span></a>
+              </li>
+            </ol>
+          </div>
+          <div class="crs-day">
+            <p class="crs-dayname">DAY 3</p>
+            <ol>
+              <li>
+                <span class="crs-when">아침<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub2_room2.html"><img style="object-position:50% 70%" src="img/gallery/2026/jungle/7335.jpg" alt="정글룸" loading="lazy" decoding="async"><span><strong>정글룸</strong><small>어제 못다 한 놀이를 마저.</small></span></a>
+              </li>
+              <li>
+                <span class="crs-when">11:00<i>원투플레이</i></span>
+                <a class="crs-stop" href="sub6_reser.html"><span><strong>퇴실</strong><small>객실을 정리하고 퇴실 점검을 받아 주세요.</small></span></a>
+              </li>
+              <li class="out">
+                <span class="crs-when">날이 개면<i>바깥 여행지</i></span>
+                <a class="crs-stop" href="sub4_tour.html#spot8"><img src="img/tour/zoo.jpg" alt="아침고요가족동물원" loading="lazy" decoding="async"><span><strong>아침고요가족동물원</strong><small>펜션에서 차로 20분. 집에 가기 전에 동물 친구들을 만나요.</small></span></a>
+              </li>
+            </ol>
+          </div>
         </div>
       </div>
     </div>
@@ -223,7 +571,7 @@
     </div>
   </section>
 </main>
-<p class="in photo-credit">사진 출처: 아침고요수목원 ⓒ한국관광콘텐츠랩-라이브스튜디오, 초콜릿연구소 뮤지엄 ⓒ한국관광콘텐츠랩, 남이섬 ⓒ한국관광콘텐츠랩-김효서, 쁘띠프랑스 ⓒ한국관광공사 김지호, 피노키오와 다빈치 ⓒ한국관광공사 송재근</p>
+<p class="in photo-credit">사진 출처: 아침고요수목원 ⓒ한국관광콘텐츠랩-라이브스튜디오, 아침고요가족동물원 ⓒ한국관광콘텐츠랩, 초콜릿연구소 뮤지엄 ⓒ한국관광콘텐츠랩, 남이섬 ⓒ한국관광콘텐츠랩-김효서, 가평 레일바이크 ⓒ강촌레일파크, 쁘띠프랑스 ⓒ한국관광공사 김지호, 피노키오와 다빈치 ⓒ한국관광공사 송재근, 애니메이션 박물관 ⓒ한국관광콘텐츠랩</p>
 <footer class="ft">
   <div class="in ft-in">
     <a class="ft-logo" href="index.html" aria-label="원투플레이 처음으로"><svg viewBox="14 28 132 76" aria-hidden="true"><path d="M22 96 H40 V70 L58 52 L76 70 V58 L98 36 L120 58 V96 H138"/><path d="M110 48 V38 H116 V54"/><circle cx="98" cy="50" r="4.5"/><path d="M92 96 V84 A6 6 0 0 1 104 84 V96"/></svg><span class="logo-ko">원투플레이</span><span class="logo-en">12PLAY</span></a>
@@ -243,6 +591,6 @@
     </div>
   </div>
 </footer>
-<script src="js/v8.js?v=mxui38xw"></script>
+<script src="js/v8.js?v=mxujftrv"></script>
 </body>
 </html>

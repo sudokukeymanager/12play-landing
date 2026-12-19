@@ -106,3 +106,11 @@ if (pxs.length && !reduce) {
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
   addEventListener("resize", move);
 }
+
+// 추천 여행 코스: 테마 버튼을 누르면 그 코스만 보이기
+document.querySelectorAll(".crs").forEach((c) => {
+  const tabs = [...c.querySelectorAll(".crs-tabs button")], panels = c.querySelectorAll(".crs-theme");
+  tabs.forEach((b, i) => b.addEventListener("click", () => {
+    tabs.forEach((t, n) => { t.setAttribute("aria-pressed", n === i); panels[n].hidden = n !== i; });
+  }));
+});
