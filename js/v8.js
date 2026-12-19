@@ -1,4 +1,4 @@
-// 12play v8 — 메뉴, 스크롤 등장, 하루 선 그리기. 라이브러리 없음.
+// 12play v8 — 메뉴, 스크롤 등장. 라이브러리 없음.
 document.documentElement.classList.add("js");
 const $ = (s) => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,33 +26,47 @@ const io = new IntersectionObserver((es) => es.forEach((e) => {
 }), { threshold: 0.12 });
 document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
 
-// 아이의 하루 — 스크롤한 만큼 선이 이어진다 (마야스테이 배경 라인)
-const day = $(".day"), path = $(".day-line path");
-if (!reduce && day) {
-  const draw = () => {
-    const r = day.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
-    path.style.setProperty("--draw", 1 - p);
-  };
-  draw();
-  addEventListener("scroll", draw, { passive: true });
-}
-
 // 상세 페이지 전체 화면 슬라이드 — 5초마다 넘김, 화살표로도 넘김
 const slides = document.querySelectorAll(".rm-slide");
-if (slides.length) {
+if (slides.length > 1) {
+  const dots = $(".rm-dots").children;
   let now = 0, timer;
   const go = (n) => {
     slides[now].classList.remove("on");
+    dots[now].classList.remove("on");
     now = (n + slides.length) % slides.length;
     slides[now].classList.add("on");
     if (slides[now].loading === "lazy") slides[now].loading = "eager";
     $(".rm-now").textContent = String(now + 1).padStart(2, "0");
+    dots[now].classList.add("on");
   };
   const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(now + 1), 5000); };
   $(".rm-prev").addEventListener("click", () => { go(now - 1); auto(); });
   $(".rm-next").addEventListener("click", () => { go(now + 1); auto(); });
   auto();
+}
+
+// 방문자 리뷰 — 높이가 제각각인 카드를 가장 짧은 줄 밑에 차례로 쌓는다. 24개씩 더 보기(스크립트가 없으면 모두 보인다)
+const more = $(".rv-more");
+if (more) {
+  const grid = $(".rv-grid"), cards = [...grid.children];
+  const wide = matchMedia("(min-width: 1025px)"), mid = matchMedia("(min-width: 641px)");
+  let n = 0, cols = [];
+  const add = (to) => {
+    for (; n < Math.min(to, cards.length); n++) cols.reduce((a, b) => (b.offsetHeight < a.offsetHeight ? b : a)).append(cards[n]);
+    more.hidden = n >= cards.length;
+  };
+  const layout = () => {
+    const shown = Math.max(n, 24);
+    cols = Array.from({ length: wide.matches ? 3 : mid.matches ? 2 : 1 }, () => Object.assign(document.createElement("div"), { className: "rv-col" }));
+    grid.replaceChildren(...cols);
+    n = 0;
+    add(shown);
+  };
+  more.addEventListener("click", () => add(n + 24));
+  wide.addEventListener("change", layout);
+  mid.addEventListener("change", layout);
+  layout();
 }
 
 // 다른 페이지에서 #앵커로 들어오면(메뉴의 1층 화장실 등) 그 자리로 이동
