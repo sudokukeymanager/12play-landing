@@ -458,7 +458,8 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 
 .rv-card u { text-decoration: underline; text-decoration-color: #c9a86a; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .rv-card .rv-ori { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(43, 39, 40, .14); font-size: 12px; line-height: 1.8; color: var(--ink-60); }
 .rv-ori small { display: block; font-size: 11px; color: var(--pt); }
-.rv-card .rv-tags { font-size: 12px; line-height: 1.8; color: var(--ink-60); }
+.rv-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; list-style: none; }
+.rv-tags li { padding: 3px 10px; border-radius: 999px; background: var(--bg); font-size: 11px; line-height: 1.7; color: var(--ink-60); }
 .rv-card footer { margin-top: 22px; font-size: 12px; color: var(--ink-60); }
 .rv-more { margin-top: 44px; text-align: center; }
 @media (max-width: 1024px) { .rv-grid { grid-template-columns: 1fr 1fr; } }
