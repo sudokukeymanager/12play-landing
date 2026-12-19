@@ -184,6 +184,7 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 
 .ft-info p, .ft-contact p { font-size: 12px; line-height: 2; color: var(--ink-60); }
 .ft-info .copy { margin-top: 12px; }
 .ft-contact .tel { font-family: var(--serif-en); font-size: 22px; letter-spacing: .04em; }
+.ft-contact .tel small { display: block; margin-bottom: 4px; font: 400 12px/1.6 var(--sans); letter-spacing: 0; color: var(--ink-60); }
 .ft-rate { display: grid; gap: 8px; margin-top: 16px; justify-items: start; }
 .ft-rate a { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-60); transition: color .3s; }
 .ft-rate a:hover { color: var(--ink); }
