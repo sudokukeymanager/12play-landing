@@ -189,6 +189,8 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 
 .foot-rate a { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-60); transition: color .3s; }
 .foot-rate a:hover { color: var(--ink); }
 .foot-rate svg { width: 18px; height: 18px; }
+.foot-rate svg :is(rect, path:only-child) { fill: #8a8279; }
+.foot-rate svg rect + path { fill: var(--bg); }
 .foot-rate b { font: 500 16px/1 var(--serif-en); font-variant-numeric: lining-nums; color: var(--ink); }
 
 /* ---------- 상세 페이지 끝: 다음 공간 두 곳, 사진 위에 글 ---------- */
@@ -279,7 +281,10 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 
 .rm-thanks-tit { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 48px); line-height: 1.4; }
 .rm-thanks p + p { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 36px; margin-top: 18px; }
 .rm-thanks span { display: flex; align-items: center; gap: 10px; font-size: 15px; }
-.rm-thanks svg { flex: none; width: 26px; height: 26px; }
+.rm-thanks svg { flex: none; width: 22px; height: 22px; }
+/* 사진 위에서는 로고 색을 빼고 글씨와 같은 흰색으로 */
+.rm-thanks svg :is(rect, path:only-child) { fill: #fff; }
+.rm-thanks svg rect + path { fill: #4a423c; }
 .rm-thanks i { font-style: normal; font-size: 13px; letter-spacing: .1em; color: #f0cf8a; }
 .rm-thanks b { font: 400 28px/1 var(--serif-en); font-variant-numeric: lining-nums; }
 .rm-hero-txt { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; text-shadow: 0 1px 24px rgba(0, 0, 0, .3); pointer-events: none; }
