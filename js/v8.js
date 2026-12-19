@@ -69,6 +69,17 @@ if (more) {
   layout();
 }
 
+// 짧은 영상 — 화면에 보일 때만 소리 없이 재생, 누르면 멈춤/재생. 저절로 재생이 막히면 재생 단추를 보여 준다
+document.querySelectorAll(".clip").forEach((v) => {
+  if (reduce) { v.controls = true; return; }
+  let held = false;
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) v.pause();
+    else if (!held) v.play().catch((err) => { if (err.name === "NotAllowedError") v.controls = true; });
+  }, { threshold: 0.2 }).observe(v);
+  v.addEventListener("click", () => { if (v.controls) return; held = !v.paused; held ? v.pause() : v.play(); });
+});
+
 // 다른 페이지에서 #앵커로 들어오면(메뉴의 1층 화장실 등) 그 자리로 이동
 if (location.hash) addEventListener("load", () => document.querySelector(location.hash)?.scrollIntoView());
 
