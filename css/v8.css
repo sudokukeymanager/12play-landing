@@ -183,11 +183,11 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 
 .ft-info p, .ft-contact p { font-size: 12px; line-height: 2; color: var(--ink-60); }
 .ft-info .copy { margin-top: 12px; }
 .ft-contact .tel { font-family: var(--serif-en); font-size: 22px; letter-spacing: .04em; }
-.ft-rate { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.ft-rate a { display: flex; align-items: center; gap: 8px; padding: 9px 14px 9px 10px; border: 1px solid rgba(43, 39, 40, .18); border-radius: 999px; font-size: 12px; transition: border-color .3s; }
-.ft-rate a:hover { border-color: var(--ink); }
+.ft-rate { display: grid; gap: 8px; margin-top: 16px; justify-items: start; }
+.ft-rate a { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-60); transition: color .3s; }
+.ft-rate a:hover { color: var(--ink); }
 .ft-rate svg { width: 18px; height: 18px; }
-.ft-rate b { font: 500 16px/1 var(--serif-en); font-variant-numeric: lining-nums; }
+.ft-rate b { font: 500 16px/1 var(--serif-en); font-variant-numeric: lining-nums; color: var(--ink); }
 
 /* ---------- 상세 페이지 끝: 다음 공간 두 곳, 사진 위에 글 ---------- */
 .nx { padding: 110px 0 120px; }
