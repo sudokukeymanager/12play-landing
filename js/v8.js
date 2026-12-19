@@ -4,7 +4,7 @@ const $ = (s) => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // 메뉴
-const hd = $("#hd"), btn = $(".menu-btn");
+const hd = $("#topbar"), btn = $(".nav-toggle");
 const setMenu = (on) => {
   hd.classList.toggle("menu-on", on);
   document.body.classList.toggle("lock", on);
@@ -18,7 +18,7 @@ addEventListener("scroll", onScroll, { passive: true });
 btn.addEventListener("click", () => setMenu(!hd.classList.contains("menu-on")));
 document.addEventListener("click", (e) => { if (!hd.contains(e.target)) setMenu(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
-$(".gnb").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+$(".sitenav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 
 // 스크롤 등장
 const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -32,13 +32,13 @@ if (slides.length > 1) {
   const dots = $(".rm-dots").children;
   let now = 0, timer;
   const go = (n) => {
-    slides[now].classList.remove("on");
-    dots[now].classList.remove("on");
+    slides[now].classList.remove("is-now");
+    dots[now].classList.remove("is-now");
     now = (n + slides.length) % slides.length;
-    slides[now].classList.add("on");
+    slides[now].classList.add("is-now");
     if (slides[now].loading === "lazy") slides[now].loading = "eager";
     $(".rm-now").textContent = String(now + 1).padStart(2, "0");
-    dots[now].classList.add("on");
+    dots[now].classList.add("is-now");
   };
   const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(now + 1), 5000); };
   $(".rm-prev").addEventListener("click", () => { go(now - 1); auto(); });
