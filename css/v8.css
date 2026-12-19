@@ -145,9 +145,9 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.2vw, 
 .revs-scores i { display: block; font-style: normal; font-size: 12px; letter-spacing: .12em; color: #b08d4a; }
 .revs-scores small { display: block; font-size: 12px; color: var(--ink-60); }
 .revs-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; height: 640px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent); }
-.revs-col { height: max-content; animation: revs-up 48s linear infinite; }
-.revs-col:nth-child(2) { animation-duration: 60s; }
-.revs-col:nth-child(3) { animation-duration: 54s; }
+.revs-col { height: max-content; animation: revs-up 32s linear infinite; }
+.revs-col:nth-child(2) { animation-duration: 40s; }
+.revs-col:nth-child(3) { animation-duration: 36s; }
 /* 멈춤은 마우스와 키보드에서만. 휴대폰은 손가락이 닿으면 hover·focus 가 남아 계속 멈춰 있게 된다 */
 @media (hover: hover) and (pointer: fine) { .revs-flow:hover .revs-col { animation-play-state: paused; } }
 .revs-flow:focus-visible .revs-col { animation-play-state: paused; }
